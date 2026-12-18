@@ -47,7 +47,7 @@ button{cursor:pointer}button:hover{border-color:var(--beet)}
 .seg input{accent-color:var(--beet)}
 .seg label:has(:checked){border-color:var(--beet);background:var(--panel)}
 .tick{list-style:none;padding:0;margin:0}
-.tick li{border-bottom:1px solid var(--line);display:flex;gap:12px;padding:11px 0;align-items:flex-start}
+.tick>li{border-bottom:1px solid var(--line);display:flex;gap:12px;padding:11px 0;align-items:flex-start}
 .tick input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--soft);border-radius:7px;cursor:pointer;display:grid;place-items:center}
 .tick input:checked{background:var(--beet);border-color:var(--beet)}
 .tick input:checked::after{content:"";width:6px;height:12px;border:solid var(--on);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
@@ -61,6 +61,13 @@ button{cursor:pointer}button:hover{border-color:var(--beet)}
 .time{flex:none;width:78px;font:700 18px/1.45 var(--head);color:var(--beet);font-variant-numeric:tabular-nums}
 .tl a{white-space:nowrap;font-size:15px}
 .at{display:inline-block;margin-right:8px;padding:0 8px;border-radius:6px;background:var(--warn);font-size:14.5px;font-weight:700}
+.tl>li{flex-wrap:wrap}
+.tl .txt{font-weight:700}
+.det{flex-basis:100%;order:4;padding-left:128px}
+.det ul{list-style:none;margin:2px 0 10px;padding:10px 14px;background:var(--panel);border-radius:8px;columns:2;column-gap:28px;font-size:16px}
+.det ul li{break-inside:avoid;padding:2px 0}
+.det ol{margin:0;padding-left:22px}.det ol li{padding:0 0 5px 4px}.det p{margin:0}
+.tl>li:has(:checked) .det{display:none}
 .serve{background:var(--panel)}
 .serve .txt{font-weight:700}
 .serve{margin:0 -12px;padding-left:12px!important;padding-right:12px!important;border-radius:8px}
@@ -81,8 +88,8 @@ button{cursor:pointer}button:hover{border-color:var(--beet)}
 .cols ol li{padding:0 0 14px 6px}
 .cols ol li::marker{font:700 17px var(--head);color:var(--beet)}
 .cols h2{margin-top:22px;font-size:22px}
-@media(max-width:480px){.tl li{flex-wrap:wrap}.tl .time{width:auto;min-width:70px}.tl label{flex-basis:100%;padding-left:38px;order:3}.tl a{margin-left:auto}.dates li{grid-template-columns:1fr;gap:0}nav div{gap:20px}}
-@media print{nav,.bar,.oven{display:none}body{font-size:12px}main{padding:0;max-width:none}.tick li{padding:4px 0;break-inside:avoid}h2,h3{break-after:avoid}}
+@media(max-width:480px){.tl .time{width:auto;min-width:70px}.tl label{flex-basis:100%;padding-left:38px;order:3}.det{padding-left:38px}.det ul{columns:1}.tl a{margin-left:auto}.dates li{grid-template-columns:1fr;gap:0}nav div{gap:20px}}
+@media print{nav,.bar,.oven{display:none}body{font-size:12px}main{padding:0;max-width:none}.tick>li{padding:4px 0;break-inside:avoid}h2,h3{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -149,12 +156,16 @@ function count() {
   el.textContent = left ? `${left} of ${all.length} things left` : "All done";
 }
 
+function detail(r) {
+  if (!r.need && !r.how) return "";
+  return `<div class="det">${r.need ? `<ul>${r.need.map(n => `<li>${n}</li>`).join("")}</ul>` : ""}${r.how ? (r.how.length > 1 ? `<ol>${r.how.map(n => `<li>${n}</li>`).join("")}</ol>` : `<p>${r.how[0]}</p>`) : ""}</div>`;
+}
 function steps(rows, key) {
   return `<ul class="tick tl">${rows.map((r, i) => {
     const id = `${key}-${i}`, link = r.ref ? (r.ref === "shopping" ? `<a href="#shopping">Open list</a>` : `<a href="#${r.ref}" aria-label="Recipe: ${R[r.ref].name}">Recipe</a>`) : "";
-    return `<li class="${r.serve ? "serve" : ""}">${box(id)}<span class="time">${r.time}</span><label for="${id}" class="txt">${r.at ? `<span class="at">${r.at}</span> ` : ""}${r.txt}</label>${link}</li>`; }).join("")}</ul>`;
+    return `<li class="${r.serve ? "serve" : ""}">${box(id)}<span class="time">${r.time}</span><label for="${id}" class="txt">${r.at ? `<span class="at">${r.at}</span> ` : ""}${r.txt}</label>${link}${detail(r)}</li>`; }).join("")}</ul>`;
 }
-const timed = (arr, base) => arr.map(([o, txt, ref, serve, at]) => ({ time: clock(base + o), txt, ref, serve, at }));
+const timed = (arr, base) => arr.map(([o, txt, ref, serve, at, need, how]) => ({ time: clock(base + o), txt, ref, serve, at, need, how }));
 function where(T) {
   const span = WHERE.to - WHERE.from, x = m => (m - WHERE.from) / span * 100;
   const bar = ([a, b, l, c]) => `<i style="left:${x(a)}%;width:calc(${(b - a) / span * 100}% - 2px);background:var(--${c})" title="${l}, ${clock(T + a)} to ${clock(T + b)}">${l}</i>`;
@@ -167,14 +178,14 @@ function where(T) {
 function timings() {
   const T = mins(S.main), B = mins(S.boxing);
   return `<h1>Timings</h1>
-  <p>Change a serving time and the rest of that day moves with it.</p>
+  <p>Change a serving time and the rest of that day moves with it. Tick a step and its details fold away.</p>
   <div class="bar"><label>Christmas main at <input type="time" id="main" value="${S.main}"></label><label>Boxing Day pie at <input type="time" id="boxing" value="${S.boxing}"></label></div>
-  ${PREP.map(d => `<section><h2>${d.day}: ${d.title}</h2>${d.intro ? `<p class="soft">${d.intro}</p>` : ""}${steps(d.steps.map((s, i) => ({ time: s[0], txt: s[3] && S.pigs === "buy" ? "Check the air fryer time on the pack of pigs in blankets" : s[1].replace("{alarm}", clock(T - 450)), ref: s[2], at: s[4] })), d.id)}</section>`).join("")}
+  ${PREP.map(d => `<section><h2>${d.day}: ${d.title}</h2>${d.intro ? `<p class="soft">${d.intro}</p>` : ""}${steps(d.steps.map(s => { const buy = s[3] && S.pigs === "buy"; return { time: s[0], txt: buy ? "Check the air fryer time on the pack of pigs in blankets" : s[1].replace("{alarm}", clock(T - 450)), ref: s[2], at: s[4], need: buy ? null : s[5], how: buy ? null : s[6] }; }), d.id)}</section>`).join("")}
   <section><h2>Fri 25 Dec: Christmas Day</h2><p class="soft">Starter at ${clock(T - 30)}, main at ${clock(T)}, pudding at ${clock(T + 65)}.</p>
-  ${where(T)}${steps(timed(XMAS, T), "xe")}
+  ${where(T)}${steps(timed(XMAS, T), "xf")}
   <p class="warn"><b>The hostess keeps food hot, it doesn't heat it up.</b> Only put food in when it's piping hot, and check it stays above 63°C.</p>
   <p class="warn"><b>If the turkey needs longer,</b> there's about 10 minutes' slack. After that, move the main time at the top of this page and everything still to do shifts with it.</p></section>
-  <section><h2>Sat 26 Dec: Boxing Day</h2>${steps(timed(BOXING, B), "bd")}</section>`;
+  <section><h2>Sat 26 Dec: Boxing Day</h2>${steps(timed(BOXING, B), "be")}</section>`;
 }
 
 function recipe(r) {

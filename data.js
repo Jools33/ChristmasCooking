@@ -315,89 +315,106 @@ const SHOPPING = [
   ]}
 ];
 
+// Pulls ingredient lines straight from a recipe, by position, so the amounts always match.
+const I = (id, ...n) => { const all = RECIPES.find(r => r.id === id).ing.flatMap(g => g[1]); return n.map(i => all[i]); };
+
+// Prep days. Each step: [when, what, recipe, "make" = only if making pigs, where, ingredients, how]
 const PREP = [
-  { id: "d19", day: "Sat 19 to Sun 20 Dec", title: "Gravy", steps: [
+  { id: "wkend", day: "Sat 19 to Sun 20 Dec", title: "Gravy", intro: "About 2½ hours, mostly hands-off.", steps: [
     ["Any time", "Do shop 1", "shopping"],
-    ["2½ hours", "Make the gravy, cool it and freeze it. Freeze 500ml separately for Boxing Day.", "gravy"]
+    ["20 min", "Prep the gravy trays", "gravy", null, "Bottom oven", I("gravy", 0, 1, 2, 3, 4, 5, 6, 7, 8, 9), ["Oven on at 180°C / 160°C fan.", "Peel the onions. Roughly chop the onions, carrots, celery and bacon.", "Split between two sturdy, high-sided trays with the bay, sage, rosemary and star anise.", "Bash the wings with a rolling pin to crack the bones. Put 10 in each tray.", "Drizzle with olive oil, season and toss."]],
+    ["1 hour", "Roast both trays", "gravy", null, "Bottom oven", null, ["Roast until the wings are golden and tender. Swap the shelves over after 30 minutes."]],
+    ["15 min", "Mash and fry the trays", "gravy", null, "Hob", I("gravy", 10, 11), ["Put the trays over a low heat. Mash everything hard with a potato masher, scraping up the sticky bits. Frying it longer makes a darker gravy.", "If using sherry or port, add half to each tray and bubble for 2 to 3 minutes.", "Stir 4 tbsp of flour into each tray."]],
+    ["30 min", "Add water and simmer", "gravy", null, "Hob", I("gravy", 12), ["Add 2 litres of boiling water to each tray, a bit at a time, stirring.", "Simmer for 30 minutes, stirring now and then, until thickened."]],
+    ["Then", "Sieve, cool and freeze", "gravy", null, null, null, ["Push it through a coarse sieve with the back of a spoon, so you get all the flavour. Throw away what's left in the sieve.", "Season, cool, then freeze 500ml in its own tub for Boxing Day and the rest in another."]]
   ]},
   { id: "d21", day: "Mon 21 to Tue 22 Dec", title: "Fresh shop", steps: [
     ["Any time", "Do shop 2", "shopping"],
     ["Any time", "Clear as much fridge space as you can. Drinks can live outside."]
   ]},
-  { id: "d23", day: "Wed 23 Dec", title: "Start the salmon", steps: [
-    ["10:00", "Beetroot cure on the salmon. This is the latest day you can start.", "gravadlax"],
-    ["Evening", "Move the gravy from the freezer to the fridge. Leave the Boxing Day tub until Christmas Day.", "gravy"],
+  { id: "wed", day: "Wed 23 Dec", title: "Start the salmon", steps: [
+    ["10:00", "Make the beetroot cure", "gravadlax", null, null, I("gravadlax", 1, 2, 3, 4, 5, 6, 7), ["Blitz the beetroot, orange zest, lemon zest and juniper in a food processor to a fairly smooth paste.", "Stir in the salt and sugar, then the gin.", "Keep the zested oranges and lemons in the fridge. You need an orange for the turkey and lemons for wedges."]],
+    ["10:20", "Cover the salmon. This is the latest day you can start.", "gravadlax", null, null, I("gravadlax", 0), ["Lay the salmon skin-side down on a tray with a lip, as it will leak.", "Spread the paste over all the flesh.", "Wrap the tray in greaseproof paper, then cling film. Chill for 24 hours."]],
+    ["Evening", "Move the big tub of gravy from the freezer to the fridge. Leave the 500ml Boxing Day tub frozen.", "gravy"],
     ["Evening", "Clear a whole fridge shelf for the turkey, at the bottom"]
   ]},
-  { id: "eve2", day: "Thu 24 Dec", title: "Christmas Eve prep", intro: "About seven hours with gaps. Cool things quickly and get each one in the fridge within two hours.", steps: [
-    ["On arrival", "Turkey straight into the bottom of the fridge in a tray. Check the weight and use-by date.", "turkey"],
-    ["10:00", "Rinse the salmon and put the herb cure on", "gravadlax"],
-    ["10:20", "Red cabbage on. Takes about an hour, including coming up to pressure.", "cabbage", null, "Instant Pot"],
-    ["11:00", "Peel 6kg of potatoes, the carrots and the parsnips. Trim and halve the sprouts."],
-    ["11:30", "Red cabbage out. Cool and chill.", "cabbage"],
-    ["12:00", "Boil 3kg of potatoes for roasting, 8 to 10 min. Rough up, cool and chill.", "roasties", null, "Hob"],
-    ["12:30", "Boil the other 3kg and make the mash. Cool and chill.", "mash", null, "Hob"],
-    ["13:00", "Part-roast the carrots and parsnips for 20 min at 200°C / 180°C fan. Box up 500g for the pie, chill the rest.", "roots", null, "Bottom oven"],
-    ["13:45", "Make and assemble the cauliflower cheese. Cool and chill.", "cauli", null, "Hob"],
-    ["14:30", "Make the stuffing, roll 24 balls and chill", "stuffing", null, "Hob"],
-    ["15:15", "Assemble the panettone pudding. Cool and chill.", "pudding", null, "Hob"],
-    ["16:00", "Wrap the pigs in blankets and chill", "pigs", "make"],
-    ["16:30", "Make the Yorkshire batter and chill", "yorkies"],
-    ["16:45", "Take out the giblets. Butter the turkey, season it, sit it on its veg in the tin and put it back in the fridge.", "turkey"],
-    ["17:00", "Get out the hostess dishes and serving dishes and label them. Check the gravy has thawed and 12 plates fit in the microwave in two stacks."],
+  { id: "eve3", day: "Thu 24 Dec", title: "Christmas Eve prep", intro: "About seven hours with gaps. Cool things quickly on wide trays, and get each one in the fridge within two hours. Keep raw meat at the bottom.", steps: [
+    ["On arrival", "Turkey straight into the fridge", "turkey", null, null, null, ["Put it in a tray on the bottom shelf.", "Check the weight and use-by date. If it isn't 9kg, the cooking time changes."]],
+    ["10:00", "Rinse the salmon and put the herb cure on", "gravadlax", null, null, I("gravadlax", 8, 9, 10, 11), ["Unwrap the salmon. Rinse off the beetroot over a tray with about 150ml cold water, a little at a time, and pat dry.", "Mix the dill, tarragon, horseradish and gin.", "Lay the salmon skin-side down on a clean tray and pack the herbs over all the flesh.", "Wrap in greaseproof and cling film again. Chill for another 24 hours."]],
+    ["10:20", "Prep the red cabbage", "cabbage", null, null, I("cabbage", 0, 1, 2, 3, 7), ["Pull off any tatty outer leaves, cut the cabbage into wedges, cut out the core and slice finely.", "Peel and finely slice the red onions. Peel, core and dice the apples.", "Chop the thyme leaves. Zest and juice the clementines."]],
+    ["10:40", "Cook the red cabbage", "cabbage", null, "Instant Pot", ["The prepped cabbage, onions, apples, thyme and clementine"].concat(I("cabbage", 4, 5, 6, 8, 9), "150ml water", "Salt and pepper"), ["Melt the butter on Sauté. Add the cabbage and onions and stir for 5 minutes, until they start to wilt. Turn Sauté off.", "Add the apples, thyme, sugar, fennel seeds, mixed spice, clementine zest and juice, vinegar and water. Season.", "Mix well and scrape the bottom so nothing sticks. Keep below the two-thirds line, or do it in two batches.", "Lid on, High Pressure, 5 minutes."]],
+    ["11:00", "Peel and cut the veg", null, null, null, ["6kg potatoes", "1.5kg carrots", "1.2kg parsnips", "1.2kg Brussels sprouts"], ["Cut 3kg of potatoes into large, even chunks for roasting and 3kg into smaller chunks for mash. Keep both in cold water.", "Peel and quarter the carrots and parsnips lengthways. Cut out any woody parsnip cores.", "Trim and halve the sprouts. Bag them up and put them in the fridge."]],
+    ["11:25", "Finish the red cabbage", "cabbage", null, "Instant Pot", null, ["When the 5 minutes are up, leave it for 10 minutes, then release the rest of the pressure.", "Bubble on Sauté for 5 to 10 minutes, until most of the liquid has gone. Taste and season.", "Spread in a wide dish to cool, then cover and chill for Boxing Day."]],
+    ["11:50", "Boil the roast potatoes", "roasties", null, "Hob", ["The 3kg of large potato chunks", "Salt"], ["Cover with cold salted water and bring to the boil.", "Once boiling, cook for 8 to 10 minutes, until the edges are soft but the middles are firm.", "Drain and steam dry for 5 minutes. Shake the colander to rough up the edges.", "Cool on a tray, then chill."]],
+    ["12:25", "Boil the mash potatoes", "mash", null, "Hob", ["The 3kg of smaller potato chunks", "Salt"], ["Cover with cold salted water, bring to the boil and simmer for 15 to 20 minutes, until completely soft."]],
+    ["13:00", "Make the mash", "mash", null, "Hob", I("mash", 1, 2, 3), ["Drain and steam dry for 5 minutes. Put the bottom oven on at 200°C / 180°C fan for the carrots.", "Heat 200ml of the milk. Mash the potatoes with the butter and hot milk and season well. Make it a bit loose, as it firms up overnight.", "Spread in a wide dish to cool, then cover and chill for Boxing Day."]],
+    ["13:15", "Part-roast the carrots and parsnips", "roots", null, "Bottom oven", ["The quartered carrots and parsnips"].concat(I("roots", 2), "Salt and pepper"), ["Toss with the oil, salt and pepper on two trays.", "Roast at 200°C / 180°C fan for 20 minutes, until starting to soften. Cool.", "Box up 500g for the Boxing Day pie. Chill the rest."]],
+    ["13:45", "Cook the cauliflower", "cauli", null, "Hob", I("cauli", 0), ["Cut into florets and steam or boil for 5 minutes, until just tender.", "Drain very well and leave to steam dry, or the sauce goes watery."]],
+    ["13:55", "Make the cheese sauce and assemble", "cauli", null, "Hob", I("cauli", 1, 2, 3, 4, 5, 6), ["Melt the butter, stir in the flour and cook for 2 minutes.", "Whisk in the milk gradually, then simmer for 5 minutes until thick.", "Off the heat, stir in the mustard and 250g of the grated cheddar. Season.", "Mix with the cauliflower in a large ovenproof dish. Scatter over the last 100g of cheddar.", "Cool, cover and chill."]],
+    ["14:30", "Soften the stuffing onions", "stuffing", null, "Hob", I("stuffing", 1, 2, 4), ["Cook the onions gently in the butter for 10 minutes.", "Stir in the sage. Leave to cool completely while you make the pudding."]],
+    ["14:45", "Line the pudding tin", "pudding", null, null, ["15g butter, for the tin"].concat(I("pudding", 1, 2)), ["Butter a 28cm loose-bottomed tart tin. Coat it with 2 tbsp of the demerara.", "Slice about half the panettone. Press it firmly over the base and up the sides to make a shell, with no gaps."]],
+    ["15:00", "Make the custard and fill the pudding", "pudding", null, "Hob", ["125g unsalted butter"].concat(I("pudding", 3, 4, 5, 6, 7, 8, 9)), ["Split the vanilla pod. Simmer it gently with the cream, milk and butter for 5 minutes.", "Whisk the eggs and caster sugar for 2 minutes. Slowly whisk in the hot cream, then take out the pod.", "Pour a third of the custard into the shell and let it soak in.", "Tear up the rest of the panettone and dunk it in the custard. Layer it in the shell with bits of chocolate and blobs of marmalade.", "Pour over the rest of the custard and scatter with the last 2 tbsp of demerara.", "Cool, cover and chill, sitting on a tray in case it leaks."]],
+    ["15:40", "Mix and roll the stuffing", "stuffing", null, null, ["The cooled sage and onion"].concat(I("stuffing", 0, 3, 5, 6)), ["Mix everything together with your hands. Go easy on the salt, as sausagemeat is already salty.", "Roll into 24 balls of about 50g. Space out on a lined tray, cover and chill."]],
+    ["16:00", "Wrap the pigs in blankets", "pigs", "make", null, I("pigs", 0, 1), ["Stretch each rasher with the back of a knife, then cut it in half.", "Wrap half a rasher around each chipolata, with the join underneath.", "Cover and chill."]],
+    ["16:30", "Make the Yorkshire batter", "yorkies", null, null, I("yorkies", 0, 1, 2, 3), ["Whisk the flour, salt and eggs until smooth and thick.", "Whisk in the milk a bit at a time. Pour into a jug, cover and chill overnight."]],
+    ["16:45", "Get the turkey ready for the oven", "turkey", null, null, I("turkey", 1, 3, 4, 5, 6, 7, 8), ["Put the onions, carrots and celery in your biggest roasting tin.", "Take the giblets out of the turkey. Don't wash it.", "Put the orange, bay, thyme and rosemary in the cavity.", "Rub the butter over the breast and legs and season well. Sit it on the veg.", "Cover and put it back in the fridge. Wash your hands and everything it touched."]],
+    ["17:00", "Set up for tomorrow", null, null, null, null, ["Get out the hostess dishes and serving dishes and label what goes in each.", "Check the gravy has thawed.", "Check 12 plates fit in the microwave in two stacks.", "Find the meat thermometer, wide foil, two 12-hole tins and two shallow trays."]],
     ["Bedtime", "Set an alarm for {alarm} to put the oven on. Leave the turkey in the fridge overnight, not out on the side."]
   ]}
 ];
 
-// Each row: [minutes before (-) or after serving the main, what to do, recipe, "serve" to highlight, where]
+// Each step: [minutes before (-) or after serving the main, what, recipe, "serve" to highlight, where, ingredients, how]
 const XMAS = [
-  [-450, "On at 180°C / 160°C fan. Take the turkey out of the fridge while it heats.", "turkey", null, "Bottom oven"],
-  [-420, "Turkey in, covered with foil. 5 hr 30 min from here, as it's going in cold.", "turkey", null, "Bottom oven"],
-  [-270, "Baste the turkey", "turkey", null, "Bottom oven"],
-  [-150, "Foil off, baste, lay 16 rashers of bacon over the top. Check the temperature now and then from here, as big birds can finish early.", "turkey", null, "Bottom oven"],
-  [-140, "Slice the salmon, butter the bread and plate the starters. Cover and chill.", "gravadlax"],
-  [-120, "Potatoes, carrots and cauliflower cheese out of the fridge. Leave the stuffing and pigs in."],
+  [-450, "On at 180°C / 160°C fan", "turkey", null, "Bottom oven", null, ["Set the shelf low enough for the turkey.", "Take the turkey out of the fridge while the oven heats."]],
+  [-420, "Turkey in. 5 hr 30 min from here, as it's going in cold.", "turkey", null, "Bottom oven", null, ["Cover loosely with a double layer of wide foil, tucked around the edges of the tin.", "Roast breast-side up."]],
+  [-270, "Baste the turkey", "turkey", null, "Bottom oven", null, ["Lift the foil, spoon the juices from the tin over the breast and legs, and cover again. Be quick, so the oven stays hot.", "If the tin looks dry, add a mug of water."]],
+  [-150, "Bacon on the turkey", "turkey", null, "Bottom oven", I("turkey", 2), ["Take the foil off and baste.", "Lay the bacon over the breast in a criss-cross. Back in, uncovered, for the last hour.", "Check the temperature now and then from here, as big birds can finish early. Put foil back on if the bacon gets too dark."]],
+  [-140, "Plate the starters", "gravadlax", null, null, I("gravadlax", 12, 13, 14, 15), ["Unwrap the salmon. There's no need to rinse it this time.", "Slice thinly at an angle, leaving the skin behind.", "Butter the bread and cut into triangles.", "Share between 12 plates with the watercress and a lemon wedge. Cover and chill."]],
+  [-120, "Take the edge off the cold dishes", null, null, null, null, ["Potatoes, carrots and parsnips, and cauliflower cheese out of the fridge.", "Leave the stuffing and pigs in blankets in, as they're raw meat."]],
   [-115, "On at 220°C / 200°C fan", null, null, "Top oven"],
   [-105, "On to warm up, with its dishes inside", null, null, "Hostess"],
-  [-100, "Two shallow trays of goose fat in to heat", "roasties", null, "Top oven"],
-  [-90, "Turkey should be done: 70°C for 2 minutes and clear juices. Lift out, cover with double foil and a tea towel, and rest. Turn this oven up to 220°C / 200°C fan.", "turkey", null, "Bottom oven"],
-  [-85, "Potatoes in, both shelves", "roasties", null, "Top oven"],
-  [-80, "Three trays in: honey carrots and parsnips on top, stuffing in the middle, cauliflower cheese on the bottom with foil on", "stuffing", null, "Bottom oven"],
-  [-70, "Finish the gravy in the turkey tin, then sieve it", "gravy", null, "Hob"],
-  [-60, "Foil off the cauliflower cheese. Yorkshire batter out of the fridge.", "cauli", null, "Bottom oven"],
+  [-100, "Goose fat in to heat", "roasties", null, "Top oven", I("roasties", 1), ["Split the fat between two shallow trays, 75g in each. Heat for 15 minutes."]],
+  [-90, "Turkey out", "turkey", null, "Bottom oven", null, ["Check the thickest part of the thigh and breast: 70°C for 2 minutes, clear juices, no pink meat. If it isn't there, give it another 10 minutes.", "Lift onto a board or platter. Cover with double foil and a clean tea towel, and rest.", "Keep the tin, veg and juices for the gravy.", "Turn this oven up to 220°C / 200°C fan and set three shelves."]],
+  [-85, "Potatoes in, both shelves", "roasties", null, "Top oven", ["The boiled potatoes"].concat(I("roasties", 3)), ["Take the trays out one at a time. Add the potatoes carefully, as the fat will spit.", "Turn to coat, space them out and roast for about 75 minutes. Add any garlic and thyme when you turn them."]],
+  [-80, "Three trays in: carrots, stuffing and cauliflower cheese", "roots", null, "Bottom oven", ["The part-roasted carrots and parsnips"].concat(I("roots", 3, 4, 5), "24 stuffing balls", "The cauliflower cheese"), ["Mix the honey, mustard and thyme. Toss with the carrots and parsnips on one large tray.", "Top shelf: carrots and parsnips. Middle: stuffing. Bottom: cauliflower cheese, with foil on.", "Carrots and stuffing need 35 minutes, and the cauliflower needs 45."]],
+  [-70, "Finish the gravy", "gravy", null, "Hob", ["The thawed gravy"].concat(I("gravy", 13)), ["Skim most of the fat off the turkey tin.", "Put the tin over a medium heat, pour in the gravy and bring to the boil, scraping up the sticky bits.", "Stir in the cranberry sauce. Simmer, taste and season, then push through a sieve."]],
+  [-60, "Foil off the cauliflower cheese", "cauli", null, "Bottom oven", null, ["Take the foil off so the top browns.", "Take the Yorkshire batter out of the fridge and whisk it."]],
   [-55, "Turn the potatoes and swap the trays over", "roasties", null, "Top oven"],
-  [-50, "Gravy in on Keep Warm, lid on", "gravy", null, "Instant Pot"],
-  [-50, "Fry the bacon and brown the sprouts, then take off the heat", "sprouts", null, "Hob"],
-  [-45, "Carrots and stuffing out of the bottom oven and into the hostess. Two oiled Yorkshire tins into their place.", "yorkies", null, "Hostess"],
-  [-35, "Batter into the hot tins, quickly. Cauliflower cheese out and into the hostess. Then keep the door shut.", "yorkies", null, "Bottom oven"],
-  [-32, "Pigs in blankets in, 12 in each drawer, 180°C for 15 min. They can sit in the drawers until you serve.", "pigs", null, "Air fryer"],
+  [-50, "Gravy in on Keep Warm, lid on", "gravy", null, "Instant Pot", null, ["Make sure it's boiling hot when it goes in.", "Add any juices from the resting turkey just before you serve."]],
+  [-50, "Start the sprouts", "sprouts", null, "Hob", ["The trimmed sprouts"].concat(I("sprouts", 1), "20g of the butter"), ["Fry the bacon in a very large pan until crisp. Scoop it out and leave the fat.", "Add the sprouts, cut-side down, with the butter. Brown for 3 to 4 minutes, then take off the heat."]],
+  [-45, "Carrots and stuffing in", "stuffing", null, "Hostess", null, ["Check the stuffing is 75°C in the middle. If not, give it a few more minutes.", "Move the carrots, parsnips and stuffing to hot hostess dishes, lids on."]],
+  [-45, "Yorkshire tins in to heat", "yorkies", null, "Bottom oven", I("yorkies", 4), ["Put about ¾ tsp of oil in each hole of two 12-hole tins.", "Heat on the top and middle shelves for 10 minutes, until shimmering."]],
+  [-35, "Yorkshires in, cauliflower cheese out", "yorkies", null, "Bottom oven", null, ["Take the cauliflower cheese out. It should be bubbling and hot in the middle. Move it to the hostess.", "Pour the batter into the hot tins quickly, about 3 tbsp in each hole.", "Bake for 20 to 25 minutes. Don't open the door before 20."]],
+  [-32, "Pigs in blankets in: 180°C for 15 min", "pigs", null, "Air fryer", null, ["Put 12 in each drawer, in a single layer.", "They can sit in the drawers until you serve. Shop-bought ones: use the time on the pack."]],
   [-30, "Sit down for the starter. Set a timer for 15 minutes.", "gravadlax", "serve"],
-  [-15, "Clear the starters. One person carves the turkey, another does the rest.", "turkey"],
-  [-12, "Yorkshires should be done. Oven off, door ajar. Pudding out of the fridge.", "yorkies", null, "Bottom oven"],
-  [-10, "Warm the dinner plates: two stacks of 6, a splash of water between plates, 2 to 3 min a stack. Careful, they'll be hot.", null, null, "Microwave"],
-  [-10, "Sprouts back on: steam for 5 min, then add the chestnuts and bacon", "sprouts", null, "Hob"],
-  [-5, "Potatoes out, salt them, straight into a warm dish. Oven off.", "roasties", null, "Top oven"],
-  [0, "Serve the main", null, "serve"],
-  [5, "On at 180°C / 160°C fan", null, null, "Bottom oven"],
-  [20, "Pudding in for 30 to 35 min", "pudding", null, "Bottom oven"],
-  [30, "Strip the turkey and get it in the fridge, along with any other leftovers. Put 1.2kg aside for the pie, and move the last tub of gravy from freezer to fridge.", "pie"],
-  [55, "Pudding out, rest for 10 min", "pudding", null, "Bottom oven"],
-  [65, "Serve pudding", "pudding", "serve"]
+  [-15, "Clear the starters and carve the turkey", "turkey", null, null, null, ["One person carves, another does the rest of this list.", "Lift the bacon off first and serve it alongside.", "Take off the legs and slice the thigh meat. Slice the breast across the grain. Cover with foil."]],
+  [-12, "Yorkshires should be done", "yorkies", null, "Bottom oven", null, ["They should be deep golden and firm. Turn the oven off and leave them in with the door ajar.", "Take the pudding out of the fridge.", "Check the pigs in blankets are 75°C in the middle. Give them a few more minutes if they need it."]],
+  [-10, "Warm the dinner plates", null, null, "Microwave", ["12 dinner plates, no metallic trim"], ["Make two stacks of 6, with a splash of water between the plates.", "2 to 3 minutes a stack. Use oven gloves, as they'll be hot."]],
+  [-10, "Finish the sprouts", "sprouts", null, "Hob", ["The bacon you fried earlier"].concat(I("sprouts", 2), "20g of the butter", "100ml water"), ["High heat. Add the water, cover and steam for 5 minutes, until just tender.", "Take the lid off. Crumble in the chestnuts, add the bacon and butter, and toss until hot."]],
+  [-5, "Potatoes out", "roasties", null, "Top oven", ["Sea salt"], ["Lift out of the fat, sprinkle with salt and put straight into a warm dish. Not in the hostess, as they go soft.", "Turn the oven off."]],
+  [0, "Serve the main", null, "serve", null, null, ["Turkey, roast potatoes, carrots and parsnips, cauliflower cheese, stuffing, pigs in blankets, sprouts, Yorkshires, gravy and cranberry sauce."]],
+  [5, "On at 180°C / 160°C fan", null, null, "Bottom oven", null, ["Check there's nothing left inside."]],
+  [20, "Pudding in", "pudding", null, "Bottom oven", null, ["Middle shelf, on a tray, for 30 to 35 minutes, until set and golden."]],
+  [30, "Put the leftovers away", "pie", null, null, null, ["Strip the meat off the turkey and get it in the fridge. Put 1.2kg aside for the pie.", "Keep a few handfuls of roast potatoes and sprouts for the pie too.", "Move the 500ml tub of gravy from the freezer to the fridge."]],
+  [55, "Pudding out", "pudding", null, "Bottom oven", null, ["Rest for 10 minutes before taking it out of the tin."]],
+  [65, "Serve pudding", "pudding", "serve", null, I("pudding", 10)]
 ];
 
 // Same layout, counted from serving on Boxing Day
 const BOXING = [
-  [-210, "Make the leek béchamel and spread it out to cool", "pie", null, "Hob"],
-  [-120, "Fold in the turkey, gammon and veg. Fill two dishes, add the pastry lids, glaze and chill.", "pie"],
+  [-210, "Soften the leeks", "pie", null, "Hob", I("pie", 4, 5, 6), ["Wash the leeks well and slice them.", "Cook gently in the butter in your biggest pan for 10 minutes, until soft. Add the garlic for the last minute."]],
+  [-195, "Make the béchamel", "pie", null, "Hob", I("pie", 7, 8, 9, 10, 11, 12), ["Stir the flour into the leeks and cook for 2 minutes.", "Add the wine, then gradually stir in the stock and milk.", "Simmer for 5 minutes until thick. Stir in the cream and mustard. Season lightly, as the gammon is salty.", "Spread out in a wide dish to cool completely. A hot filling melts the pastry."]],
+  [-120, "Fill the pies", "pie", null, null, I("pie", 0, 1, 2, 3), ["Fold the meat and veg into the cold sauce.", "Split between two 2.5 to 3 litre pie dishes.", "Use the 500g of carrots you boxed up on Christmas Eve, not the glazed ones from dinner, which have already been reheated."]],
+  [-105, "Put the pastry on", "pie", null, null, I("pie", 13, 14), ["Brush the dish rims with egg. Lay a sheet over each dish, trim and crimp the edges.", "Cut two steam holes in each, brush with egg and chill for at least 15 minutes."]],
   [-85, "On at 200°C / 180°C fan", null, null, "Bottom oven"],
-  [-65, "Pies in. Swap shelves after 25 min.", "pie", null, "Bottom oven"],
+  [-65, "Pies in", "pie", null, "Bottom oven", null, ["Bake for 45 to 50 minutes. Swap the shelves over after 25 minutes."]],
   [-60, "On to warm up, with its dishes inside", null, null, "Hostess"],
-  [-45, "Red cabbage in on Sauté, stirring, until steaming. Then into the hostess.", "cabbage", null, "Instant Pot"],
-  [-40, "Mash in two batches with a splash of milk, stirring every 2 min, until steaming. Then into the hostess.", "mash", null, "Microwave"],
-  [-15, "Pies out to rest. Check they're steaming hot in the middle.", "pie", null, "Bottom oven"],
-  [-10, "Boil the leftover gravy", "gravy", null, "Hob"],
-  [-10, "Warm the plates in stacks of 6, a splash of water between plates, 2 to 3 min a stack", null, null, "Microwave"],
-  [0, "Serve", null, "serve"]
+  [-45, "Reheat the red cabbage", "cabbage", null, "Instant Pot", null, ["Use Sauté, with a splash of water, stirring for 10 to 15 minutes until steaming.", "Move to a hot hostess dish, lid on."]],
+  [-40, "Reheat the mash", "mash", null, "Microwave", ["The mash", "The last 50ml of milk"], ["Do it in two batches. Add half the milk to each and stir every 2 minutes, until steaming all the way through.", "Move to a hot hostess dish, lid on."]],
+  [-15, "Pies out", "pie", null, "Bottom oven", null, ["The pastry should be deep golden and the middle steaming hot (75°C). Rest until you serve."]],
+  [-10, "Boil the leftover gravy", "gravy", null, "Hob", ["The 500ml tub of gravy"], ["Bring to a proper boil, then pour into a warm jug."]],
+  [-10, "Warm the plates", null, null, "Microwave", ["Up to 17 plates, no metallic trim"], ["Stacks of 6, with a splash of water between the plates. 2 to 3 minutes a stack."]],
+  [0, "Serve the pie, mash, red cabbage and gravy", null, "serve"]
 ];
 
 // What's where on Christmas Day. Each bar: [from, to, label, colour]
