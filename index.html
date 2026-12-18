@@ -55,7 +55,8 @@ button{cursor:pointer}button:hover{border-color:var(--beet)}
 .tick .amt{font-weight:700}
 .tick small{display:block;color:var(--soft);font-size:14.5px;line-height:1.45}
 .tick li:has(:checked) label{color:var(--soft);text-decoration:line-through}
-.hide li:has(:checked),.hide ul:not(:has(input:not(:checked))),.hide h3:has(+ul:not(:has(input:not(:checked)))),.hide section:not(:has(input:not(:checked))){display:none}
+.hide li:has(:checked){display:none}
+.hide .grp:not(:has(input:not(:checked))),.hide section:not(:has(input:not(:checked))){display:none}
 .sw{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer;min-height:42px}.sw input{width:22px;height:22px;accent-color:var(--beet);margin:0}
 .time{flex:none;width:78px;font:700 18px/1.45 var(--head);color:var(--beet);font-variant-numeric:tabular-nums}
 .tl a{white-space:nowrap;font-size:15px}
@@ -138,8 +139,8 @@ function shopping() {
     <label><input type="radio" name="pigs" value="buy" ${S.pigs === "buy" ? "checked" : ""}>Buy them</label></fieldset></div>
   <div class="bar"><button id="copy">Copy what's left</button><button id="clear">Untick everything</button></div>
   <div id="list" class="${S.hide ? "hide" : ""}">${SHOPPING.map(s => `<section><h2>${s.shop}</h2><p class="soft">${s.sub}</p>${s.groups.map(([g, items]) =>
-    `<h3>${g}</h3><ul class="tick">${items.filter(visible).map(it => { const a = amounts(it); const id = "s-" + it.id;
-      return `<li>${box(id)}<label for="${id}">${it.n}${a.amt ? ` <span class="amt">${a.amt}</span>` : ""}${a.detail ? `<small>${a.detail}</small>` : ""}</label></li>`; }).join("")}</ul>`).join("")}</section>`).join("")}</div>`;
+    `<div class="grp"><h3>${g}</h3><ul class="tick">${items.filter(visible).map(it => { const a = amounts(it); const id = "s-" + it.id;
+      return `<li>${box(id)}<label for="${id}">${it.n}${a.amt ? ` <span class="amt">${a.amt}</span>` : ""}${a.detail ? `<small>${a.detail}</small>` : ""}</label></li>`; }).join("")}</ul></div>`).join("")}</section>`).join("")}</div>`;
 }
 function shopItems() { return SHOPPING.flatMap(s => s.groups.flatMap(g => g[1])).filter(visible); }
 function count() {
