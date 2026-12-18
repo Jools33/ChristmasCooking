@@ -80,6 +80,7 @@ const RECIPES = [
   },
   {
     id: "cauli", day: "xmas", course: "Main", name: "Cauliflower cheese", serves: "12 as a side",
+    note: "The sauce sets firm in the fridge, then loosens as it bakes, so assemble it the day before and don't worry. If you'd rather keep the sauce separate, warm it gently with a splash of milk, whisking, then pour it over and bake straight away.",
     when: "Assemble on Christmas Eve, bake for 45 min on the day.",
     src: ["Tesco Real Food: how to make cauliflower cheese", "https://realfood.tesco.com/step-by-step/how-to-make-cauliflower-cheese.html"],
     ing: [["", ["2 large cauliflowers", "80g butter", "80g plain flour", "1 litre whole milk", "350g mature cheddar, grated", "2 tsp mustard", "Salt and pepper"]]],
@@ -88,7 +89,7 @@ const RECIPES = [
       "Melt the butter, stir in the flour and cook for 2 minutes. Whisk in the milk gradually, then simmer for 5 minutes until thick.",
       "Off the heat, stir in the mustard and 250g of the cheese. Season.",
       "Mix with the cauliflower in a large ovenproof dish and top with the last 100g of cheese. Cool, cover and chill.",
-      "<b>Christmas Day.</b> Bake in the <b>bottom oven</b> at 220°C / 200°C fan / gas 7 for 45 minutes, with foil on for the first 20, until bubbling and hot in the middle. Move to the hostess."
+      "<b>Christmas Day.</b> Bake in the <b>bottom oven</b> at 220°C / 200°C fan / gas 7 for 45 minutes, with foil on for the first 15, until bubbling and hot in the middle. Straight to the table, as it doesn't keep well in the hostess."
     ]
   },
   {
@@ -138,7 +139,7 @@ const RECIPES = [
       "<b>Christmas Eve.</b> Whisk the flour, salt and eggs until smooth, then whisk in the milk. Cover and chill overnight.",
       "<b>Christmas Day.</b> Take the batter out of the fridge 25 minutes before you need it and whisk it. Put about ¾ tsp oil in each hole of two 12-hole tins and heat in the <b>bottom oven</b> at 220°C / 200°C fan / gas 7 for 10 minutes, until shimmering.",
       "Pour in the batter quickly and bake for 20 to 25 minutes. Don't open the door before 20.",
-      "Turn the oven off and leave them in with the door ajar until you serve."
+      "Cool on a wire rack, uncovered, until you serve. The cauliflower cheese is still using the oven."
     ]
   },
   {
@@ -159,7 +160,7 @@ const RECIPES = [
     id: "pie", day: "boxing", course: "Main", name: "Leftover turkey, gammon and leek pie", serves: "15 to 17, counting 8 kids",
     when: "Make and bake on Boxing Day. Two large pies.",
     src: ["Hairy Bikers: creamy chicken, ham and leek pie", "https://www.bbc.co.uk/food/recipes/creamy_chicken_ham_and_03877"],
-    note: "Based on the Hairy Bikers' filling at about three times the size, with a béchamel base, cooked leftovers instead of raw chicken, and puff pastry on top.",
+    note: "Based on the Hairy Bikers' filling at about three times the size, with a béchamel base, cooked leftovers instead of raw chicken, and puff pastry on top. You can make the leek béchamel on Christmas Eve: cool it, press cling film onto the surface and chill. On Boxing Day, beat it cold with a splash of milk to loosen it. Don't warm it, as it needs to be cold under the pastry.",
     ing: [
       ["Filling", ["1.2kg leftover turkey, in chunks", "400g leftover gammon, in chunks", "500g roast carrots and parsnips (kept back on Christmas Eve)", "A few handfuls of leftover roasties and sprouts", "6 leeks, sliced", "4 garlic cloves, crushed"]],
       ["Béchamel", ["200g butter", "165g plain flour", "900ml whole milk", "600ml chicken stock", "150ml white wine", "200ml double cream", "1 tbsp mustard"]],
@@ -370,30 +371,31 @@ const XMAS = [
   [-270, "Baste the turkey", "turkey", null, "Bottom oven", null, ["Lift the foil, spoon the juices from the tin over the breast and legs, and cover again. Be quick, so the oven stays hot.", "If the tin looks dry, add a mug of water."]],
   [-150, "Bacon on the turkey", "turkey", null, "Bottom oven", I("turkey", 2), ["Take the foil off and baste.", "Lay the bacon over the breast in a criss-cross. Back in, uncovered, for the last hour.", "Check the temperature now and then from here, as big birds can finish early. Put foil back on if the bacon gets too dark."]],
   [-140, "Plate the starters", "gravadlax", null, null, I("gravadlax", 12, 13, 14, 15), ["Unwrap the salmon. There's no need to rinse it this time.", "Slice thinly at an angle, leaving the skin behind.", "Butter the bread and cut into triangles.", "Share between 12 plates with the watercress and a lemon wedge. Cover and chill."]],
-  [-120, "Take the edge off the cold dishes", null, null, null, null, ["Potatoes, carrots and parsnips, and cauliflower cheese out of the fridge.", "Leave the stuffing and pigs in blankets in, as they're raw meat."]],
+  [-120, "Take the edge off the cold dishes", null, null, null, null, ["Potatoes, carrots and parsnips out of the fridge.", "Leave the stuffing and pigs in blankets in, as they're raw meat."]],
   [-115, "On at 220°C / 200°C fan", null, null, "Top oven"],
   [-105, "On to warm up, with its dishes inside", null, null, "Hostess"],
   [-100, "Goose fat in to heat", "roasties", null, "Top oven", I("roasties", 1), ["Split the fat between two shallow trays, 75g in each. Heat for 15 minutes."]],
   [-90, "Turkey out", "turkey", null, "Bottom oven", null, ["Check the thickest part of the thigh and breast: 70°C for 2 minutes, clear juices, no pink meat. If it isn't there, give it another 10 minutes.", "Lift onto a board or platter. Cover with double foil and a clean tea towel, and rest.", "Keep the tin, veg and juices for the gravy.", "Turn this oven up to 220°C / 200°C fan and set three shelves."]],
   [-85, "Potatoes in, both shelves", "roasties", null, "Top oven", ["The boiled potatoes"].concat(I("roasties", 3)), ["Take the trays out one at a time. Add the potatoes carefully, as the fat will spit.", "Turn to coat, space them out and roast for about 75 minutes. Add any garlic and thyme when you turn them."]],
-  [-80, "Three trays in: carrots, stuffing and cauliflower cheese", "roots", null, "Bottom oven", ["The part-roasted carrots and parsnips"].concat(I("roots", 3, 4, 5), "24 stuffing balls", "The cauliflower cheese"), ["Mix the honey, mustard and thyme. Toss with the carrots and parsnips on one large tray.", "Top shelf: carrots and parsnips. Middle: stuffing. Bottom: cauliflower cheese, with foil on.", "Carrots and stuffing need 35 minutes, and the cauliflower needs 45."]],
+  [-80, "Carrots and stuffing in", "roots", null, "Bottom oven", ["The part-roasted carrots and parsnips"].concat(I("roots", 3, 4, 5), "24 stuffing balls"), ["Mix the honey, mustard and thyme. Toss with the carrots and parsnips on one large tray.", "Top shelf: carrots and parsnips. Middle: stuffing. Both need 35 minutes.", "Take the cauliflower cheese out of the fridge."]],
   [-70, "Finish the gravy", "gravy", null, "Hob", ["The big tub of gravy"].concat(I("gravy", 13)), ["Skim most of the fat off the turkey tin.", "Put the tin over a medium heat, pour in the gravy and bring to the boil, scraping up the sticky bits.", "Stir in the cranberry sauce. Simmer, taste and season, then push through a sieve."]],
-  [-60, "Foil off the cauliflower cheese", "cauli", null, "Bottom oven", null, ["Take the foil off so the top browns.", "Take the Yorkshire batter out of the fridge and whisk it."]],
+  [-60, "Yorkshire batter out of the fridge. Whisk it.", "yorkies"],
   [-55, "Turn the potatoes and swap the trays over", "roasties", null, "Top oven"],
+  [-50, "Cauliflower cheese in", "cauli", null, "Bottom oven", null, ["Bottom shelf, with foil on. It stays in for 45 minutes and comes out just before you serve."]],
   [-50, "Gravy in on Keep Warm, lid on", "gravy", null, "Instant Pot", null, ["Make sure it's boiling hot when it goes in.", "Add any juices from the resting turkey just before you serve."]],
   [-50, "Start the sprouts", "sprouts", null, "Hob", ["The trimmed sprouts"].concat(I("sprouts", 1), "20g of the butter"), ["Fry the bacon in a very large pan until crisp. Scoop it out and leave the fat.", "Add the sprouts, cut-side down, with the butter. Brown for 3 to 4 minutes, then take off the heat."]],
   [-45, "Carrots and stuffing in", "stuffing", null, "Hostess", null, ["Check the stuffing is 75°C in the middle. If not, give it a few more minutes.", "Move the carrots, parsnips and stuffing to hot hostess dishes, lids on."]],
   [-45, "Yorkshire tins in to heat", "yorkies", null, "Bottom oven", I("yorkies", 4), ["Put about ¾ tsp of oil in each hole of two 12-hole tins.", "Heat on the top and middle shelves for 10 minutes, until shimmering."]],
-  [-35, "Yorkshires in, cauliflower cheese out", "yorkies", null, "Bottom oven", null, ["Take the cauliflower cheese out. It should be bubbling and hot in the middle. Move it to the hostess.", "Pour the batter into the hot tins quickly, about 3 tbsp in each hole.", "Bake for 20 to 25 minutes. Don't open the door before 20."]],
+  [-35, "Yorkshires in, foil off the cauliflower cheese", "yorkies", null, "Bottom oven", null, ["Pour the batter into the hot tins quickly, about 3 tbsp in each hole.", "Take the foil off the cauliflower cheese so the top browns, and leave it on the bottom shelf.", "Bake the Yorkshires for 20 to 25 minutes. Don't open the door before 20."]],
   [-32, "Pigs in blankets in: 180°C for 15 min", "pigs", null, "Air fryer", null, ["Put 12 in each drawer, in a single layer.", "They can sit in the drawers until you serve. Shop-bought ones: use the time on the pack."]],
   [-30, "Sit down for the starter. Set a timer for 15 minutes.", "gravadlax", "serve"],
   [-15, "Clear the starters and carve the turkey", "turkey", null, null, null, ["One person carves, another does the rest of this list.", "Lift the bacon off first and serve it alongside.", "Take off the legs and slice the thigh meat. Slice the breast across the grain. Cover with foil."]],
-  [-12, "Yorkshires should be done", "yorkies", null, "Bottom oven", null, ["They should be deep golden and firm. Turn the oven off and leave them in with the door ajar.", "Take the pudding out of the fridge.", "Check the pigs in blankets are 75°C in the middle. Give them a few more minutes if they need it."]],
+  [-12, "Yorkshires out", "yorkies", null, "Bottom oven", null, ["They should be deep golden and firm. Put them on a wire rack, uncovered, so they stay crisp.", "Shut the door quickly. The cauliflower cheese stays in.", "Take the pudding out of the fridge.", "Check the pigs in blankets are 75°C in the middle. Give them a few more minutes if they need it."]],
   [-10, "Warm the dinner plates", null, null, "Microwave", ["12 dinner plates, no metallic trim"], ["Make two stacks of 6, with a splash of water between the plates.", "2 to 3 minutes a stack. Use oven gloves, as they'll be hot."]],
   [-10, "Finish the sprouts", "sprouts", null, "Hob", ["The bacon you fried earlier"].concat(I("sprouts", 2), "20g of the butter", "100ml water"), ["High heat. Add the water, cover and steam for 5 minutes, until just tender.", "Take the lid off. Crumble in the chestnuts, add the bacon and butter, and toss until hot."]],
   [-5, "Potatoes out", "roasties", null, "Top oven", ["Sea salt"], ["Lift out of the fat, sprinkle with salt and put straight into a warm dish. Not in the hostess, as they go soft.", "Turn the oven off."]],
+  [-5, "Cauliflower cheese out, straight to the table", "cauli", null, "Bottom oven", null, ["It should be golden, bubbling and hot in the middle.", "Turn the oven down to 180°C / 160°C fan for the pudding."]],
   [0, "Serve the main", null, "serve", null, null, ["Turkey, roast potatoes, carrots and parsnips, cauliflower cheese, stuffing, pigs in blankets, sprouts, Yorkshires, gravy and cranberry sauce."]],
-  [5, "On at 180°C / 160°C fan", null, null, "Bottom oven", null, ["Check there's nothing left inside."]],
   [20, "Pudding in", "pudding", null, "Bottom oven", null, ["Middle shelf, on a tray, for 30 to 35 minutes, until set and golden."]],
   [30, "Put the leftovers away", "pie", null, null, null, ["Strip the meat off the turkey and get it in the fridge. Put 1.2kg aside for the pie.", "Keep a few handfuls of roast potatoes and sprouts for the pie too.", "Move the 500ml tub of gravy from the freezer to the fridge."]],
   [55, "Pudding out", "pudding", null, "Bottom oven", null, ["Rest for 10 minutes before taking it out of the tin."]],
@@ -403,7 +405,7 @@ const XMAS = [
 // Same layout, counted from serving on Boxing Day
 const BOXING = [
   [-210, "Soften the leeks", "pie", null, "Hob", I("pie", 4, 5, 6), ["Wash the leeks well and slice them.", "Cook gently in the butter in your biggest pan for 10 minutes, until soft. Add the garlic for the last minute."]],
-  [-195, "Make the béchamel", "pie", null, "Hob", I("pie", 7, 8, 9, 10, 11, 12), ["Stir the flour into the leeks and cook for 2 minutes.", "Add the wine, then gradually stir in the stock and milk.", "Simmer for 5 minutes until thick. Stir in the cream and mustard. Season lightly, as the gammon is salty.", "Spread out in a wide dish to cool completely. A hot filling melts the pastry."]],
+  [-195, "Make the béchamel", "pie", null, "Hob", I("pie", 7, 8, 9, 10, 11, 12), ["Stir the flour into the leeks and cook for 2 minutes.", "Add the wine, then gradually stir in the stock and milk.", "Simmer for 5 minutes until thick. Stir in the cream and mustard. Season lightly, as the gammon is salty.", "Made it on Christmas Eve? Just beat it cold with a splash of milk.", "Spread out in a wide dish to cool completely. A hot filling melts the pastry."]],
   [-120, "Fill the pies", "pie", null, null, I("pie", 0, 1, 2, 3), ["Fold the meat and veg into the cold sauce.", "Split between two 2.5 to 3 litre pie dishes.", "Use the 500g of carrots you boxed up on Christmas Eve, not the glazed ones from dinner, which have already been reheated."]],
   [-105, "Put the pastry on", "pie", null, null, I("pie", 13, 14), ["Brush the dish rims with egg. Lay a sheet over each dish, trim and crimp the edges.", "Cut two steam holes in each, brush with egg and chill for at least 15 minutes."]],
   [-85, "On at 200°C / 180°C fan", null, null, "Bottom oven"],
@@ -423,8 +425,8 @@ const WHERE = { from: -110, to: 60, rows: [
   ["Top oven, shelf 2", [[-100, -85, "Fat", "c"], [-85, -5, "Roast potatoes", "a"]]],
   ["Bottom oven, shelf 1", [[-110, -90, "Turkey", "c"], [-80, -45, "Carrots", "b"], [-45, -35, "Oil", "c"], [-35, -12, "Yorkies", "a"]]],
   ["Bottom oven, shelf 2", [[-110, -90, "Turkey", "c"], [-80, -45, "Stuffing", "d"], [-45, -35, "Oil", "c"], [-35, -12, "Yorkies", "a"], [20, 55, "Pudding", "d"]]],
-  ["Bottom oven, shelf 3", [[-110, -90, "Turkey", "c"], [-80, -35, "Cauliflower", "d"]]],
-  ["Hostess", [[-105, -45, "Warming up", "c"], [-45, 0, "Carrots, stuffing, cauliflower", "b"]]],
+  ["Bottom oven, shelf 3", [[-110, -90, "Turkey", "c"], [-50, -5, "Cauliflower cheese", "d"]]],
+  ["Hostess", [[-105, -45, "Warming up", "c"], [-45, 0, "Carrots, stuffing", "b"]]],
   ["Air fryer", [[-32, -17, "Pigs", "c"], [-17, 0, "Resting", "b"]]],
   ["Instant Pot", [[-50, 0, "Gravy on Keep Warm", "a"]]],
   ["Hob", [[-70, -50, "Gravy", "a"], [-50, -35, "Sprouts", "d"], [-10, 0, "Finish", "d"]]],
