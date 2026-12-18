@@ -23,15 +23,15 @@ const RECIPES = [
   },
   {
     id: "turkey", day: "xmas", course: "Main", name: "Roast turkey with streaky bacon", serves: "12, with about 1.2kg left for the pie",
-    when: "5 hr 15 min in the bottom oven, then about 1 hr 15 min resting.",
+    when: "5 hr 30 min in the bottom oven, then about 1 hr 15 min resting.",
     src: ["Jamie Oliver: cooking the turkey", "https://www.jamieoliver.com/recipes/turkey/cooking-the-turkey/"],
     src2: ["Food Standards Agency: turkey times", "https://www.food.gov.uk/science/microbiology/lets-talk-turkey"],
-    note: "The time is the Food Standards Agency figure for birds over 6.5kg: 35 minutes per kg, so 9 × 35 = 315 minutes. If the label on your bird gives a time, use that. The stuffing is cooked separately, so it doesn't change the time.",
+    note: "The time is the Food Standards Agency figure for birds over 6.5kg: 35 minutes per kg, so 9 × 35 = 315 minutes. The plan adds 15 minutes because it goes in nearly fridge-cold. If the label on your bird gives a time, use that. The stuffing is cooked separately, so it doesn't change the time.",
     ing: [["", ["9kg turkey, giblets removed", "100g soft butter", "16 rashers smoked streaky bacon", "2 onions, thickly sliced", "2 carrots, halved lengthways", "2 sticks celery", "1 orange, halved (a zested one from the gravadlax)", "2 bay leaves, a few sprigs of thyme and rosemary", "Salt and pepper"]]],
     method: [
       "<b>Christmas Eve.</b> Check inside the cavity for ice. Rub the butter over the breast and legs, season well, and put the orange and herbs in the cavity. Sit it on the onion, carrot and celery in your biggest tin, cover and chill.",
-      "<b>Christmas Day.</b> Take it out of the fridge an hour before cooking. Heat the oven to 180°C / 160°C fan / gas 4.",
-      "Cover loosely with a double layer of foil and roast for 4 hr 15 min, basting every hour or two.",
+      "<b>Christmas Day.</b> Heat the oven to 180°C / 160°C fan / gas 4 and take the turkey out of the fridge while it warms up, about 30 minutes.",
+      "Cover loosely with a double layer of foil and roast for 4 hr 30 min, basting every hour or two.",
       "Take the foil off and lay the bacon over the breast in a criss-cross. Roast for the last hour. Loosely re-cover if the bacon gets too dark.",
       "Check the thickest part of the thigh and breast: you want at least 70°C held for 2 minutes, clear juices and no pink meat.",
       "Lift onto a board or platter, cover with double foil and a clean tea towel, and rest. Keep the tin and juices for the gravy."
@@ -341,15 +341,14 @@ const PREP = [
     ["16:30", "Make the Yorkshire batter and chill", "yorkies"],
     ["16:45", "Check the turkey has no ice inside. Butter it, season it, sit it on its veg in the tin and put it back in the fridge.", "turkey"],
     ["17:00", "Get out the hostess dishes and serving dishes and label them. Check the gravy has thawed and 12 plates fit in the microwave in two stacks."],
-    ["Bedtime", "Set an alarm for {alarm}. The turkey needs to come out of the fridge."]
+    ["Bedtime", "Set an alarm for {alarm} to put the oven on. Leave the turkey in the fridge overnight, not out on the side."]
   ]}
 ];
 
 // Each row: [minutes before (-) or after serving the main, what to do, recipe, "serve" to highlight, where]
 const XMAS = [
-  [-465, "Turkey out of the fridge", "turkey"],
-  [-430, "On at 180°C / 160°C fan", null, null, "Bottom oven"],
-  [-405, "Turkey in, covered with foil. 5 hr 15 min from here.", "turkey", null, "Bottom oven"],
+  [-450, "On at 180°C / 160°C fan. Take the turkey out of the fridge while it heats.", "turkey", null, "Bottom oven"],
+  [-420, "Turkey in, covered with foil. 5 hr 30 min from here, as it's going in cold.", "turkey", null, "Bottom oven"],
   [-270, "Baste the turkey", "turkey", null, "Bottom oven"],
   [-150, "Foil off, baste, lay 16 rashers of bacon over the top. Check the temperature now and then from here, as big birds can finish early.", "turkey", null, "Bottom oven"],
   [-140, "Slice the salmon, butter the bread and plate the starters. Cover and chill.", "gravadlax"],
