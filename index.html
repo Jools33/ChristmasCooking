@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Cooking 2026</title>
+<meta name="description" content="Christmas dinner for 12 and Boxing Day pie for 17: recipes, shopping list and timings.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237a1245'/><path d='M8 17l5 5 11-12' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--panel:#f8f1f4;--ink:#2b1320;--soft:#6f5563;--line:#e6d6de;--beet:#7a1245;--on:#fff;--dill:#2f6b3a;
+  --a:#f3d48a;--b:#f3ae83;--c:#e6b3c8;--d:#b9d6b2;--barink:#2b1320;--warn:#fff3d6;--warnline:#d99a1c;
+  --head:"Bricolage Grotesque",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1016;--panel:#291922;--ink:#f7eaf0;--soft:#c2a6b4;--line:#452f3a;--beet:#f08cb8;--on:#2b0d1b;--dill:#93cf9c;--warn:#3a2c12;--warnline:#d9a441}}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--beet);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--beet);outline-offset:2px;border-radius:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{max-width:860px;margin:auto;padding:0 20px;display:flex;gap:24px}
+nav a{padding:16px 0 13px;font:700 17px var(--head);text-decoration:none;color:var(--soft);border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--beet);border-color:var(--beet)}
+main{max-width:860px;margin:auto;padding:32px 20px 80px}
+h1,h2,h3{font-family:var(--head);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,7vw,52px);letter-spacing:-.02em;color:var(--beet)}
+h2{font-size:26px;margin:44px 0 6px}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:8px 0;max-width:65ch}
+.soft{color:var(--soft)}
+.dates{list-style:none;margin:26px 0 0;padding:20px;background:var(--warn);border-radius:12px;display:grid;gap:12px}
+.dates li{display:grid;grid-template-columns:104px 1fr;gap:14px}
+.dates b{font-family:var(--head)}
+.menu{list-style:none;padding:0;margin:12px 0 0}
+.menu a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.menu strong{font:700 19px/1.3 var(--head)}
+.menu a:hover strong{color:var(--beet);text-decoration:underline}
+.menu span{color:var(--soft);font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:20px 0}
+button,input[type=time]{font:600 15px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:42px}
+button{cursor:pointer}button:hover{border-color:var(--beet)}
+.seg{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.seg legend{float:left;margin-right:6px;font-weight:600}
+.seg label{border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.seg input{accent-color:var(--beet)}
+.seg label:has(:checked){border-color:var(--beet);background:var(--panel)}
+.tick{list-style:none;padding:0;margin:0}
+.tick li{border-bottom:1px solid var(--line);display:flex;gap:12px;padding:11px 0;align-items:flex-start}
+.tick input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--soft);border-radius:7px;cursor:pointer;display:grid;place-items:center}
+.tick input:checked{background:var(--beet);border-color:var(--beet)}
+.tick input:checked::after{content:"";width:6px;height:12px;border:solid var(--on);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.tick label{flex:1;cursor:pointer;min-width:0}
+.tick .amt{font-weight:700}
+.tick small{display:block;color:var(--soft);font-size:14.5px;line-height:1.45}
+.tick li:has(:checked) label{color:var(--soft);text-decoration:line-through}
+.hide li:has(:checked){display:none}
+.time{flex:none;width:78px;font:700 18px/1.45 var(--head);color:var(--beet);font-variant-numeric:tabular-nums}
+.tl a{white-space:nowrap;font-size:15px}
+.serve{background:var(--panel)}
+.serve .txt{font-weight:700}
+.serve{margin:0 -12px;padding-left:12px!important;padding-right:12px!important;border-radius:8px}
+.oven{margin:22px 0 8px;overflow-x:auto}
+.oven>div{min-width:640px}
+.row{display:grid;grid-template-columns:64px 1fr;align-items:center;margin:5px 0}
+.row>span{font-size:14px;color:var(--soft)}
+.track{position:relative;height:40px;background:var(--panel);border-radius:6px}
+.track i{position:absolute;top:3px;bottom:3px;border-radius:5px;font:600 13.5px/1.1 var(--body);font-style:normal;color:var(--barink);display:flex;align-items:center;padding:0 6px;overflow:hidden;white-space:nowrap}
+.track.t{height:24px;background:none}.track.t i{background:none;color:var(--soft);border-top:2px solid var(--line);border-radius:0;top:2px;padding:0}
+.track.ax{height:22px;background:none}.track.ax em{position:absolute;transform:translateX(-50%);font:600 13px var(--body);color:var(--soft);font-variant-numeric:tabular-nums}
+.warn{background:var(--warn);border-radius:10px;padding:14px 16px;max-width:none;margin:20px 0}
+.facts{font:500 18px/1.5 var(--head);margin:12px 0}
+.cols{display:grid;gap:8px 44px}
+@media(min-width:760px){.cols{grid-template-columns:290px 1fr}}
+.cols ul{padding:0;list-style:none;margin:8px 0}
+.cols ul li{padding:6px 0;border-bottom:1px solid var(--line)}
+.cols ol{padding-left:26px;margin:8px 0}
+.cols ol li{padding:0 0 14px 6px}
+.cols ol li::marker{font:700 17px var(--head);color:var(--beet)}
+.cols h2{margin-top:22px;font-size:22px}
+@media(max-width:480px){.tl li{flex-wrap:wrap}.tl .time{width:auto;min-width:70px}.tl label{flex-basis:100%;padding-left:38px;order:3}.tl a{margin-left:auto}.dates li{grid-template-columns:1fr;gap:0}nav div{gap:20px}}
+@media print{nav,.bar,.oven{display:none}body{font-size:12px}main{padding:0;max-width:none}.tick li{padding:4px 0;break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div><a href="#menu">Menu</a><a href="#shopping">Shopping</a><a href="#timings">Timings</a></div></nav>
+<main id="app" tabindex="-1" style="outline:0"></main>
+<noscript>This page needs JavaScript switched on.</noscript>
+<script src="data.js"></script>
+<script>
+const KEY = "christmas-cooking-2026";
+let S = { t: {}, pigs: "make", xmas: "15:00", boxing: "14:00", hide: false };
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const app = document.getElementById("app");
+const R = Object.fromEntries(RECIPES.map(r => [r.id, r]));
+const SHORT = { gravadlax: "gravadlax", turkey: "turkey", gravy: "gravy", roasties: "roast potatoes", roots: "carrots and parsnips", cauli: "cauliflower cheese", pigs: "pigs in blankets", sprouts: "sprouts", yorkies: "Yorkshires", pudding: "pudding", pie: "pie", cabbage: "red cabbage", mash: "mash" };
+
+const big = (n, u) => u === "g" && n >= 1000 ? +(n / 1000).toFixed(2) + "kg" : u === "ml" && n >= 1000 ? +(n / 1000).toFixed(2) + (n === 1000 ? " litre" : " litres") : n + u;
+const plural = (w, n) => n === 1 ? w : w === "box" ? "boxes" : w + "s";
+const clock = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+const mins = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+
+function visible(it) { return !it.only || it.only === S.pigs; }
+function amounts(it) {
+  if (!it.uses) return { amt: "", detail: it.free, packs: 0, total: 0 };
+  const uses = Object.entries(it.uses).filter(([k]) => !(k === "pigs" && S.pigs === "buy" && it.id === "bacon"));
+  const total = uses.reduce((a, [, v]) => a + v, 0);
+  const packs = it.pack ? Math.ceil(total / it.pack) : 0;
+  const amt = packs ? `${packs} ${plural(it.pn, packs)}${it.ps ? " " + it.ps : ""}` : big(total, it.u);
+  const parts = uses.length > 1 ? uses.map(([k, v]) => `${SHORT[k]} ${big(v, it.u)}`).join(", ") : "For the " + SHORT[uses[0][0]];
+  const cap = t => t[0].toUpperCase() + t.slice(1);
+  return { amt, packs, total, detail: (packs ? `${big(total, it.u)} needed. ` : "") + cap(parts) + (it.note ? ". " + it.note : "") };
+}
+const box = id => `<input type="checkbox" id="${id}" data-tick="${id}" ${S.t[id] ? "checked" : ""}>`;
+
+function menu() {
+  const list = (day) => `<ul class="menu">${RECIPES.filter(r => r.day === day).map(r => `<li><a href="#${r.id}"><strong>${r.name}</strong><span>${r.course}</span></a></li>`).join("")}</ul>`;
+  return `<h1>Christmas Cooking 2026</h1>
+  <p>Dinner for 12 on Christmas Day, then pie for 15 to 17 on Boxing Day. Tap a dish for its recipe.</p>
+  <ul class="dates" aria-label="Dates you can't miss">
+    <li><b>Sat 19 Dec</b><span>If the turkey's frozen, it goes in the fridge tonight. <a href="#turkey">9kg takes up to 4½ days</a>.</span></li>
+    <li><b>Sun 20 Dec</b><span>Have the <a href="#gravy">gravy</a> made and in the freezer.</span></li>
+    <li><b>Wed 23 Dec</b><span>Start the <a href="#gravadlax">salmon</a> in the morning. It can't start later.</span></li>
+  </ul>
+  <h2>Christmas Day</h2>${list("xmas")}
+  <h2>Boxing Day</h2>${list("boxing")}`;
+}
+
+function shopping() {
+  return `<h1>Shopping list</h1>
+  <p id="count" class="facts" aria-live="polite"></p>
+  <div class="bar"><fieldset class="seg"><legend>Pigs in blankets</legend>
+    <label><input type="radio" name="pigs" value="make" ${S.pigs === "make" ? "checked" : ""}>Make our own</label>
+    <label><input type="radio" name="pigs" value="buy" ${S.pigs === "buy" ? "checked" : ""}>Buy them</label></fieldset></div>
+  <div class="bar"><button id="hide">${S.hide ? "Show ticked" : "Hide ticked"}</button><button id="copy">Copy what's left</button><button id="clear">Untick everything</button></div>
+  <div id="list" class="${S.hide ? "hide" : ""}">${SHOPPING.map(s => `<section><h2>${s.shop}</h2><p class="soft">${s.sub}</p>${s.groups.map(([g, items]) =>
+    `<h3>${g}</h3><ul class="tick">${items.filter(visible).map(it => { const a = amounts(it); const id = "s-" + it.id;
+      return `<li>${box(id)}<label for="${id}">${it.n}${a.amt ? ` <span class="amt">${a.amt}</span>` : ""}${a.detail ? `<small>${a.detail}</small>` : ""}</label></li>`; }).join("")}</ul>`).join("")}</section>`).join("")}</div>`;
+}
+function shopItems() { return SHOPPING.flatMap(s => s.groups.flatMap(g => g[1])).filter(visible); }
+function count() {
+  const el = document.getElementById("count"); if (!el) return;
+  const all = shopItems(), left = all.filter(i => !S.t["s-" + i.id]).length;
+  el.textContent = left ? `${left} of ${all.length} things left` : "All done";
+}
+
+function steps(rows, key) {
+  return `<ul class="tick tl">${rows.map((r, i) => {
+    const id = `${key}-${i}`, link = r.ref ? (r.ref === "shopping" ? `<a href="#shopping">Open list</a>` : `<a href="#${r.ref}" aria-label="Recipe: ${R[r.ref].name}">Recipe</a>`) : "";
+    return `<li class="${r.serve ? "serve" : ""}">${box(id)}<span class="time">${r.time}</span><label for="${id}" class="txt">${r.txt}</label>${link}</li>`; }).join("")}</ul>`;
+}
+const timed = (arr, base) => arr.map(([o, txt, ref, serve]) => ({ time: clock(base + o), txt, ref, serve }));
+function oven(T) {
+  const span = OVEN.to - OVEN.from, x = m => (m - OVEN.from) / span * 100;
+  const bar = ([a, b, l, c]) => `<i style="left:${x(a)}%;width:calc(${(b - a) / span * 100}% - 2px);${c ? `background:var(--${c})` : ""}" title="${l}, ${clock(T + a)} to ${clock(T + b)}">${b - a >= 15 ? l : ""}</i>`;
+  const ax = []; for (let m = OVEN.from; m <= OVEN.to; m += 30) ax.push(`<em style="left:${x(m)}%">${clock(T + m)}</em>`);
+  return `<h3>What's in the oven once the turkey's out</h3><div class="oven" tabindex="0" role="img" aria-label="Oven shelf plan. Every item is also in the list below."><div style="padding-right:24px">
+    <div class="row"><span></span><div class="track t">${OVEN.temps.map(([a, b, l]) => bar([a, b, l])).join("")}</div></div>
+    ${OVEN.shelves.map(([n, bs]) => `<div class="row"><span>${n}</span><div class="track">${bs.map(bar).join("")}</div></div>`).join("")}
+    <div class="row"><span></span><div class="track ax">${ax.join("")}</div></div></div></div>
+    <p class="soft">The unlabelled sliver at the end of the top shelf is the Yorkshires, for 5 minutes.</p>`;
+}
+function timings() {
+  const T = mins(S.xmas), B = mins(S.boxing);
+  return `<h1>Timings</h1>
+  <p>This works with one oven. Change the serving times and everything else moves with them.</p>
+  <div class="bar"><label>Christmas main at <input type="time" id="xmas" value="${S.xmas}"></label><label>Boxing Day pie at <input type="time" id="boxing" value="${S.boxing}"></label></div>
+  ${PREP.map(d => `<section><h2>${d.day}: ${d.title}</h2>${d.intro ? `<p class="soft">${d.intro}</p>` : ""}${steps(d.steps.map((s, i) => ({ time: s[0], txt: s[3] && S.pigs === "buy" ? "Put the ready-made pigs in blankets on a lined tray" : s[1], ref: s[2] })), d.id)}</section>`).join("")}
+  <section><h2>Fri 25 Dec: Christmas Day</h2><p class="soft">Starter at ${clock(T - 45)}, main at ${clock(T)}, pudding at ${clock(T + 65)}.</p>
+  ${oven(T)}${steps(timed(XMAS, T), "x")}
+  <p class="warn"><b>Got a second oven or an air fryer?</b> Bake the Yorkshires fresh 25 minutes before the main, and give the pigs in blankets or the cauliflower cheese their own space.</p></section>
+  <section><h2>Sat 26 Dec: Boxing Day</h2>${steps(timed(BOXING, B), "b")}</section>`;
+}
+
+function recipe(r) {
+  const link = s => `<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`;
+  return `<p><a href="#menu">Back to the menu</a></p><h1>${r.name}</h1>
+  <p class="facts">${/^\d+ (small|litres)|^24/.test(r.serves) ? "Makes" : "Serves"} ${r.serves}. ${r.when}</p>${r.note ? `<p>${r.note}</p>` : ""}
+  ${r.warn ? `<p class="warn">${r.warn}</p>` : ""}
+  <div class="cols"><section><h2>Ingredients</h2>${r.ing.map(([h, l]) => `${h ? `<h3>${h}</h3>` : ""}<ul>${l.map(i => `<li>${i}</li>`).join("")}</ul>`).join("")}</section>
+  <section><h2>Method</h2><ol>${r.method.map(m => `<li>${m}</li>`).join("")}</ol></section></div>
+  ${r.src ? `<p class="soft">Original recipe: ${link(r.src)}${r.src2 ? `. Cooking times: ${link(r.src2)}` : ""}. Quantities and steps here are adapted for this menu.</p>` : ""}`;
+}
+
+function render(move) {
+  const h = location.hash.slice(1) || "menu", r = R[h];
+  app.innerHTML = r ? recipe(r) : h === "shopping" ? shopping() : h === "timings" ? timings() : menu();
+  document.title = (r ? r.name + " | " : h === "shopping" ? "Shopping | " : h === "timings" ? "Timings | " : "") + "Christmas Cooking 2026";
+  document.querySelectorAll("nav a").forEach(a => { const on = a.hash === "#" + (r || !["shopping", "timings"].includes(h) ? "menu" : h); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  count();
+  if (move) { scrollTo(0, 0); app.focus({ preventScroll: true }); }
+}
+addEventListener("hashchange", () => render(true));
+app.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.tick) { el.checked ? S.t[el.dataset.tick] = 1 : delete S.t[el.dataset.tick]; save(); count(); }
+  else if (el.name === "pigs") { S.pigs = el.value; save(); render(); document.querySelector("[name=pigs]:checked").focus(); }
+  else if ((el.id === "xmas" || el.id === "boxing") && el.value) { S[el.id] = el.value; save(); render(); document.getElementById(el.id).focus(); }
+});
+app.addEventListener("click", async e => {
+  const b = e.target;
+  if (b.id === "hide") { S.hide = !S.hide; save(); document.getElementById("list").classList.toggle("hide", S.hide); b.textContent = S.hide ? "Show ticked" : "Hide ticked"; }
+  if (b.id === "clear" && confirm("Untick the whole shopping list?")) { Object.keys(S.t).filter(k => k.startsWith("s-")).forEach(k => delete S.t[k]); save(); render(); }
+  if (b.id === "copy") {
+    const txt = shopItems().filter(i => !S.t["s-" + i.id]).map(i => { const a = amounts(i).amt; return i.n + (a ? ": " + a : ""); }).join("\n");
+    try { await navigator.clipboard.writeText(txt); b.textContent = "Copied"; } catch (err) { b.textContent = "Couldn't copy"; }
+    setTimeout(() => b.textContent = "Copy what's left", 1800);
+  }
+});
+render();
+</script>
+</body>
+</html>
