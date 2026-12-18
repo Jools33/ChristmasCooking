@@ -55,7 +55,8 @@ button{cursor:pointer}button:hover{border-color:var(--beet)}
 .tick .amt{font-weight:700}
 .tick small{display:block;color:var(--soft);font-size:14.5px;line-height:1.45}
 .tick li:has(:checked) label{color:var(--soft);text-decoration:line-through}
-.hide li:has(:checked){display:none}
+.hide li:has(:checked),.hide ul:not(:has(input:not(:checked))),.hide h3:has(+ul:not(:has(input:not(:checked)))),.hide section:not(:has(input:not(:checked))){display:none}
+.sw{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer;min-height:42px}.sw input{width:22px;height:22px;accent-color:var(--beet);margin:0}
 .time{flex:none;width:78px;font:700 18px/1.45 var(--head);color:var(--beet);font-variant-numeric:tabular-nums}
 .tl a{white-space:nowrap;font-size:15px}
 .at{display:inline-block;margin-right:8px;padding:0 8px;border-radius:6px;background:var(--warn);font-size:14.5px;font-weight:700}
@@ -120,9 +121,9 @@ function menu() {
   return `<h1>Christmas Cooking 2026</h1>
   <p>Dinner for 12 on Christmas Day, then pie for 15 to 17 on Boxing Day. Tap a dish for its recipe.</p>
   <ul class="dates" aria-label="Dates you can't miss">
-    <li><b>Sat 19 Dec</b><span>If the turkey's frozen, it goes in the fridge tonight. <a href="#turkey">9kg takes up to 4½ days</a>.</span></li>
     <li><b>Sun 20 Dec</b><span>Have the <a href="#gravy">gravy</a> made and in the freezer.</span></li>
     <li><b>Wed 23 Dec</b><span>Start the <a href="#gravadlax">salmon</a> in the morning. It can't start later.</span></li>
+    <li><b>Thu 24 Dec</b><span>The <a href="#turkey">turkey</a> arrives. Someone needs to be in, with a fridge shelf clear.</span></li>
   </ul>
   <h2>Christmas Day</h2>${list("xmas")}
   <h2>Boxing Day</h2>${list("boxing")}`;
@@ -131,10 +132,11 @@ function menu() {
 function shopping() {
   return `<h1>Shopping list</h1>
   <p id="count" class="facts" aria-live="polite"></p>
+  <div class="bar"><label class="sw"><input type="checkbox" id="hide" ${S.hide ? "checked" : ""}>Hide ticked items</label></div>
   <div class="bar"><fieldset class="seg"><legend>Pigs in blankets</legend>
     <label><input type="radio" name="pigs" value="make" ${S.pigs === "make" ? "checked" : ""}>Make our own</label>
     <label><input type="radio" name="pigs" value="buy" ${S.pigs === "buy" ? "checked" : ""}>Buy them</label></fieldset></div>
-  <div class="bar"><button id="hide">${S.hide ? "Show ticked" : "Hide ticked"}</button><button id="copy">Copy what's left</button><button id="clear">Untick everything</button></div>
+  <div class="bar"><button id="copy">Copy what's left</button><button id="clear">Untick everything</button></div>
   <div id="list" class="${S.hide ? "hide" : ""}">${SHOPPING.map(s => `<section><h2>${s.shop}</h2><p class="soft">${s.sub}</p>${s.groups.map(([g, items]) =>
     `<h3>${g}</h3><ul class="tick">${items.filter(visible).map(it => { const a = amounts(it); const id = "s-" + it.id;
       return `<li>${box(id)}<label for="${id}">${it.n}${a.amt ? ` <span class="amt">${a.amt}</span>` : ""}${a.detail ? `<small>${a.detail}</small>` : ""}</label></li>`; }).join("")}</ul>`).join("")}</section>`).join("")}</div>`;
@@ -196,12 +198,12 @@ addEventListener("hashchange", () => render(true));
 app.addEventListener("change", e => {
   const el = e.target;
   if (el.dataset.tick) { el.checked ? S.t[el.dataset.tick] = 1 : delete S.t[el.dataset.tick]; save(); count(); }
+  else if (el.id === "hide") { S.hide = el.checked; save(); document.getElementById("list").classList.toggle("hide", S.hide); }
   else if (el.name === "pigs") { S.pigs = el.value; save(); render(); document.querySelector("[name=pigs]:checked").focus(); }
   else if ((el.id === "main" || el.id === "boxing") && el.value) { S[el.id] = el.value; save(); render(); document.getElementById(el.id).focus(); }
 });
 app.addEventListener("click", async e => {
   const b = e.target;
-  if (b.id === "hide") { S.hide = !S.hide; save(); document.getElementById("list").classList.toggle("hide", S.hide); b.textContent = S.hide ? "Show ticked" : "Hide ticked"; }
   if (b.id === "clear" && confirm("Untick the whole shopping list?")) { Object.keys(S.t).filter(k => k.startsWith("s-")).forEach(k => delete S.t[k]); save(); render(); }
   if (b.id === "copy") {
     const txt = shopItems().filter(i => !S.t["s-" + i.id]).map(i => { const a = amounts(i).amt; return i.n + (a ? ": " + a : ""); }).join("\n");

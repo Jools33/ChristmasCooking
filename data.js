@@ -29,14 +29,14 @@ const RECIPES = [
     note: "The time is the Food Standards Agency figure for birds over 6.5kg: 35 minutes per kg, so 9 × 35 = 315 minutes. The plan adds 15 minutes because it goes in nearly fridge-cold. If the label on your bird gives a time, use that. The stuffing is cooked separately, so it doesn't change the time.",
     ing: [["", ["9kg turkey, giblets removed", "100g soft butter", "16 rashers smoked streaky bacon", "2 onions, thickly sliced", "2 carrots, halved lengthways", "2 sticks celery", "1 orange, halved (a zested one from the gravadlax)", "2 bay leaves, a few sprigs of thyme and rosemary", "Salt and pepper"]]],
     method: [
-      "<b>Christmas Eve.</b> Check inside the cavity for ice. Rub the butter over the breast and legs, season well, and put the orange and herbs in the cavity. Sit it on the onion, carrot and celery in your biggest tin, cover and chill.",
+      "<b>Christmas Eve.</b> Take out the giblets if they're in the cavity. Rub the butter over the breast and legs, season well, and put the orange and herbs in the cavity. Sit it on the onion, carrot and celery in your biggest tin, cover and chill.",
       "<b>Christmas Day.</b> Heat the oven to 180°C / 160°C fan / gas 4 and take the turkey out of the fridge while it warms up, about 30 minutes.",
       "Cover loosely with a double layer of foil and roast for 4 hr 30 min, basting every hour or two.",
       "Take the foil off and lay the bacon over the breast in a criss-cross. Roast for the last hour. Loosely re-cover if the bacon gets too dark.",
       "Check the thickest part of the thigh and breast: you want at least 70°C held for 2 minutes, clear juices and no pink meat.",
       "Lift onto a board or platter, cover with double foil and a clean tea towel, and rest. Keep the tin and juices for the gravy."
     ],
-    warn: "If the turkey is frozen, it needs 10 to 12 hours per kg in the fridge. For 9kg that's four to four and a half days, so move it to the fridge on Saturday night or first thing Sunday 20 Dec."
+    warn: "It's arriving fresh on Christmas Eve, so there's no thawing. Put it straight in the bottom of the fridge, in a tray and away from ready-to-eat food. Check the weight on the label: if it isn't 9kg, the cooking time is 35 minutes per kg, plus 15 minutes for going in cold."
   },
   {
     id: "gravy", day: "xmas", course: "Main", name: "Jamie's get-ahead gravy", serves: "2 litres",
@@ -207,7 +207,6 @@ const RECIPES = [
 const SHOPPING = [
   { shop: "Shop 1: this weekend (19 to 20 Dec)", sub: "Everything for the gravy, plus things that keep.", groups: [
     ["Meat", [
-      { id: "turkey", n: "Turkey", uses: { turkey: 9 }, u: "kg", note: "Frozen: get it by Saturday and start thawing. Fresh: collect 23 or 24 Dec." },
       { id: "wings", n: "Chicken wings", uses: { gravy: 20 }, u: "", note: "About 2kg" },
       { id: "bacon", n: "Smoked streaky bacon", uses: { turkey: 16, pigs: 12, sprouts: 8, gravy: 4 }, u: " rashers", pack: 12, pn: "pack", ps: "of 12", note: "Check the use-by is after 25 Dec, or freeze" }
     ]],
@@ -242,9 +241,13 @@ const SHOPPING = [
       { id: "oliveoil", n: "Olive oil", free: "About 100ml, for the gravy and root veg" },
       { id: "sunoil", n: "Sunflower oil", uses: { yorkies: 6 }, u: " tbsp" }
     ]],
-    ["Drinks for cooking", [
+    ["Beer and wine", [
+      { id: "beer", n: "Beer", free: "About 24 cans or bottles across the two days" },
+      { id: "redwine", n: "Red wine", free: "About 3 bottles" },
+      { id: "wine", n: "White wine", free: "About 3 bottles, including 150ml for the pie" }
+    ]],
+    ["Spirits for cooking", [
       { id: "gin", n: "Gin", uses: { gravadlax: 150 }, u: "ml" },
-      { id: "wine", n: "White wine", uses: { pie: 150 }, u: "ml" },
       { id: "sherry", n: "Sherry or port (optional)", uses: { gravy: 120 }, u: "ml" }
     ]],
     ["Kit to check", [
@@ -301,8 +304,9 @@ const SHOPPING = [
       { id: "whitebread", n: "White bread, for breadcrumbs", uses: { stuffing: 200 }, u: "g", note: "About 5 thick slices. Day-old is best" }
     ]]
   ]},
-  { shop: "Already in: check you have enough", sub: "Tick once you've looked.", groups: [
-    ["At home", [
+  { shop: "Already in or on order", sub: "Tick once you've checked.", groups: [
+    ["To check", [
+      { id: "turkey", n: "Fresh turkey", uses: { turkey: 9 }, u: "kg", note: "Being delivered on Christmas Eve. Check the order's confirmed" },
       { id: "goosefat", n: "Goose fat", uses: { roasties: 150 }, u: "g" },
       { id: "honey", n: "Honey", uses: { roots: 6 }, u: " tbsp" },
       { id: "mustard", n: "Mustard", free: "4 tbsp wholegrain for the carrots, 1 tbsp for the pie, 2 tsp for the cauliflower" },
@@ -312,10 +316,9 @@ const SHOPPING = [
 ];
 
 const PREP = [
-  { id: "d19", day: "Sat 19 to Sun 20 Dec", title: "Gravy and turkey", steps: [
+  { id: "d19", day: "Sat 19 to Sun 20 Dec", title: "Gravy", steps: [
     ["Any time", "Do shop 1", "shopping"],
-    ["2½ hours", "Make the gravy, cool it and freeze it. Freeze 500ml separately for Boxing Day.", "gravy"],
-    ["Sat night", "Frozen turkey: move it to the bottom of the fridge on a deep tray, by first thing Sunday at the latest. A 9kg bird takes up to 4½ days.", "turkey"]
+    ["2½ hours", "Make the gravy, cool it and freeze it. Freeze 500ml separately for Boxing Day.", "gravy"]
   ]},
   { id: "d21", day: "Mon 21 to Tue 22 Dec", title: "Fresh shop", steps: [
     ["Any time", "Do shop 2", "shopping"],
@@ -324,9 +327,10 @@ const PREP = [
   { id: "d23", day: "Wed 23 Dec", title: "Start the salmon", steps: [
     ["10:00", "Beetroot cure on the salmon. This is the latest day you can start.", "gravadlax"],
     ["Evening", "Move the gravy from the freezer to the fridge. Leave the Boxing Day tub until Christmas Day.", "gravy"],
-    ["Evening", "Collect the turkey if it's fresh", "turkey"]
+    ["Evening", "Clear a whole fridge shelf for the turkey, at the bottom"]
   ]},
-  { id: "eve", day: "Thu 24 Dec", title: "Christmas Eve prep", intro: "About seven hours with gaps. Cool things quickly and get each one in the fridge within two hours.", steps: [
+  { id: "eve2", day: "Thu 24 Dec", title: "Christmas Eve prep", intro: "About seven hours with gaps. Cool things quickly and get each one in the fridge within two hours.", steps: [
+    ["On arrival", "Turkey straight into the bottom of the fridge in a tray. Check the weight and use-by date.", "turkey"],
     ["10:00", "Rinse the salmon and put the herb cure on", "gravadlax"],
     ["10:20", "Red cabbage on. Takes about an hour, including coming up to pressure.", "cabbage", null, "Instant Pot"],
     ["11:00", "Peel 6kg of potatoes, the carrots and the parsnips. Trim and halve the sprouts."],
@@ -339,7 +343,7 @@ const PREP = [
     ["15:15", "Assemble the panettone pudding. Cool and chill.", "pudding", null, "Hob"],
     ["16:00", "Wrap the pigs in blankets and chill", "pigs", "make"],
     ["16:30", "Make the Yorkshire batter and chill", "yorkies"],
-    ["16:45", "Check the turkey has no ice inside. Butter it, season it, sit it on its veg in the tin and put it back in the fridge.", "turkey"],
+    ["16:45", "Take out the giblets. Butter the turkey, season it, sit it on its veg in the tin and put it back in the fridge.", "turkey"],
     ["17:00", "Get out the hostess dishes and serving dishes and label them. Check the gravy has thawed and 12 plates fit in the microwave in two stacks."],
     ["Bedtime", "Set an alarm for {alarm} to put the oven on. Leave the turkey in the fridge overnight, not out on the side."]
   ]}
