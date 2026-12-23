@@ -113,7 +113,7 @@ const mins = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; 
 
 function visible(it) { return !it.only || it.only === S.pigs; }
 function amounts(it) {
-  if (!it.uses) return { amt: "", detail: it.free, packs: 0, total: 0 };
+  if (!it.uses) return { amt: it.qty || "", detail: it.free, packs: 0, total: 0 };
   const uses = Object.entries(it.uses).filter(([k]) => !(k === "pigs" && S.pigs === "buy" && it.id === "bacon"));
   const total = uses.reduce((a, [, v]) => a + v, 0);
   const packs = it.pack ? Math.ceil(total / it.pack) : 0;
