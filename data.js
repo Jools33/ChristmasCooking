@@ -236,7 +236,7 @@ const SHOPPING = [
       {"id":"horseradish","n":"Jarred horseradish sauce","qty":"1 jar","free":"Already got. Served on the side with the salmon. Crème fraîche or soured cream to loosen it is optional"},
       {"id":"watercress","n":"Watercress","uses":{"gravadlax":160},"u":"g","pack":80,"pn":"bag","ps":"of 80g"},
       {"id":"garlic","n":"Garlic","uses":{"pie":4},"u":" cloves","pack":10,"pn":"bulb","ps":""},
-      {"id":"lemons","n":"Lemons","uses":{"gravadlax":5},"u":"","note":"3 for zest in the first cure, 1 for the herb cure, 1 for wedges"}
+      {"id":"lemons","n":"Lemons","uses":{"gravadlax":5},"u":"","note":"3 for zest in the first cure, 1 for the herb cure, 1 for wedges"},
       {"id":"oranges","n":"Oranges","uses":{"gravadlax":2,"cabbage":1},"u":"","note":"One then goes inside the turkey"},
       {"id":"apples","n":"Eating apples","uses":{"cabbage":4},"u":""},
       {"id":"dill","n":"Dill","uses":{"gravadlax":2},"u":" small bunches"},
