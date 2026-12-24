@@ -69,7 +69,7 @@ const RECIPES = [
   {
     id: "roots", day: "xmas", course: "Main", name: "Honey, mustard and thyme carrots and parsnips", serves: "12, plus 500g for the pie",
     when: "Part-roast on Christmas Eve, 35 min in the bottom oven on the day.",
-    src: ["delicious. magazine: sticky roast root veg", "https://www.deliciousmagazine.co.uk/recipes/sticky-roast-root-veg/"],
+    src: ["Taming Twins: make-ahead honey roasted carrots and parsnips", "https://www.tamingtwins.com/honey-roasted-carrots-and-parsnips/"],
     note: "Yes to thyme. It works well with the honey.",
     ing: [["", ["1.5kg carrots", "1.2kg parsnips", "4 tbsp olive oil", "6 tbsp honey", "4 tbsp wholegrain mustard", "8 sprigs thyme, leaves picked"]]],
     method: [
