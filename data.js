@@ -9,17 +9,17 @@ const RECIPES = [
     note: "Jamie's recipe uses an 800g side for 6. This is 1.5 times that, about 100g of raw salmon each, which is plenty before a full roast.",
     ing: [
       ["Beetroot cure", ["1.2kg side of salmon, skin on, pin-boned", "3 large raw beetroots, peeled and quartered", "Zest of 2 oranges", "Zest of 3 lemons", "3 juniper berries, bashed", "9 tbsp rock salt", "3 tbsp demerara sugar", "75ml gin"]],
-      ["Herb cure", ["2 small bunches dill, finely chopped", "2 small bunches tarragon, leaves finely chopped", "6 tbsp freshly grated horseradish", "75ml gin"]],
-      ["To serve", ["2 loaves brown bread", "100g butter", "160g watercress", "Lemon wedges"]]
+      ["Herb cure", ["2 small bunches dill, finely chopped", "2 small bunches tarragon, leaves finely chopped", "Zest of 1 lemon", "Juice of ½ lemon"]],
+      ["To serve", ["2 loaves brown bread", "100g butter", "160g watercress", "Lemon wedges", "Jarred horseradish sauce, loosened with a spoonful of crème fraîche or soured cream (optional)"]]
     ],
     method: [
       "<b>Wed 23, morning.</b> Blitz the beetroot, citrus zest and juniper to a paste. Stir in the salt and sugar, then the gin.",
       "Sit the salmon skin-side down on a tray with a lip. Cover all the flesh with the paste, wrap in greaseproof and then cling film, and chill for 24 hours. Keep the zested lemons and oranges: you'll use them for wedges and in the turkey.",
       "<b>Thu 24, same time.</b> Unwrap and rinse off the beetroot over a tray with about 150ml cold water, a little at a time. Pat dry.",
-      "Mix the herbs, horseradish and second lot of gin. Pack it over the flesh, wrap again on a clean tray and chill for another 24 hours.",
-      "<b>Christmas Day.</b> Slice thinly at an angle, leaving the skin behind. Serve with buttered bread, watercress and lemon."
+      "Mix the herbs with the lemon zest and juice. Pack it over the flesh, wrap again on a clean tray and chill for another 24 hours.",
+      "<b>Christmas Day.</b> Slice thinly at an angle, leaving the skin behind. Serve with buttered bread, watercress, lemon and a bowl of horseradish sauce."
     ],
-    warn: "The fish is cured, not cooked. Buy farmed salmon, or salmon that's been frozen, and tell the fishmonger you're eating it raw. Anyone pregnant or with a weakened immune system should skip it. The gin in the herb cure isn't cooked off, so bear that in mind for kids."
+    warn: "The fish is cured, not cooked. Buy farmed salmon, or salmon that's been frozen, and tell the fishmonger you're eating it raw. Anyone pregnant or with a weakened immune system should skip it. The gin in the first cure is rinsed off before the herbs go on."
   },
   {
     id: "turkey", day: "xmas", course: "Main", name: "Roast turkey with streaky bacon", serves: "12, with about 1.2kg left for the pie",
@@ -233,10 +233,10 @@ const SHOPPING = [
       {"id":"redcab","n":"Red cabbage","uses":{"cabbage":1000},"u":"g","note":"Already got 1kg"},
       {"id":"redonion","n":"Red onion","uses":{"cabbage":1},"u":""},
       {"id":"beetroot","n":"Large raw beetroots","uses":{"gravadlax":3},"u":"","note":"Raw, not vac-packed cooked"},
-      {"id":"horseradish","n":"Fresh horseradish root","uses":{"gravadlax":6},"u":" tbsp grated","note":"1 root, about 100g. Order ahead if you can: shops run out"},
+      {"id":"horseradish","n":"Jarred horseradish sauce","qty":"1 jar","free":"Already got. Served on the side with the salmon. Crème fraîche or soured cream to loosen it is optional"},
       {"id":"watercress","n":"Watercress","uses":{"gravadlax":160},"u":"g","pack":80,"pn":"bag","ps":"of 80g"},
       {"id":"garlic","n":"Garlic","uses":{"pie":4},"u":" cloves","pack":10,"pn":"bulb","ps":""},
-      {"id":"lemons","n":"Lemons","uses":{"gravadlax":4},"u":"","note":"3 for zest, plus 1 for wedges"},
+      {"id":"lemons","n":"Lemons","uses":{"gravadlax":5},"u":"","note":"3 for zest in the first cure, 1 for the herb cure, 1 for wedges"}
       {"id":"oranges","n":"Oranges","uses":{"gravadlax":2,"cabbage":1},"u":"","note":"One then goes inside the turkey"},
       {"id":"apples","n":"Eating apples","uses":{"cabbage":4},"u":""},
       {"id":"dill","n":"Dill","uses":{"gravadlax":2},"u":" small bunches"},
@@ -287,7 +287,7 @@ const SHOPPING = [
       {"id":"beer","n":"Beer","free":"About 24 cans or bottles across the two days"},
       {"id":"redwine","n":"Red wine","free":"About 3 bottles"},
       {"id":"wine","n":"White wine","free":"About 3 bottles, including 150ml for the pie"},
-      {"id":"gin","n":"Gin","uses":{"gravadlax":150},"u":"ml"},
+      {"id":"gin","n":"Gin","uses":{"gravadlax":75},"u":"ml"},
       {"id":"sherry","n":"Sherry or port (optional)","uses":{"gravy":120},"u":"ml"}
     ]],
     ["Kit to check", [
@@ -345,7 +345,7 @@ const PREP = [
   ]},
   { id: "eve3", day: "Thu 24 Dec", title: "Christmas Eve prep", intro: "About seven hours with gaps. Cool things quickly on wide trays, and get each one in the fridge within two hours. Keep raw meat at the bottom.", steps: [
     ["On arrival", "Turkey straight into the fridge", "turkey", null, null, null, ["Put it in a tray on the bottom shelf.", "Check the weight and use-by date. If it isn't 9kg, the cooking time changes."]],
-    ["10:00", "Rinse the salmon and put the herb cure on", "gravadlax", null, null, I("gravadlax", 8, 9, 10, 11), ["Unwrap the salmon. Rinse off the beetroot over a tray with about 150ml cold water, a little at a time, and pat dry.", "Mix the dill, tarragon, horseradish and gin.", "Lay the salmon skin-side down on a clean tray and pack the herbs over all the flesh.", "Wrap in greaseproof and cling film again. Chill for another 24 hours."]],
+    ["10:00", "Rinse the salmon and put the herb cure on", "gravadlax", null, null, I("gravadlax", 8, 9, 10, 11), ["Unwrap the salmon. Rinse off the beetroot over a tray with about 150ml cold water, a little at a time, and pat dry.", "Mix the dill and tarragon with the lemon zest and juice.", "Lay the salmon skin-side down on a clean tray and pack the herbs over all the flesh.", "Wrap in greaseproof and cling film again. Chill for another 24 hours."]],
     ["10:20", "Peel and cut the veg", null, null, null, ["6kg potatoes", "1.5kg carrots", "1.2kg parsnips", "1.2kg Brussels sprouts"], ["Cut 3kg of potatoes into large, even chunks for roasting and 3kg into smaller chunks for mash. Keep in two separate pans, fully covered with cold water, so they don't go brown.", "Peel and quarter the carrots and parsnips lengthways. Cut out any woody parsnip cores. Cover with cold water and a squeeze of lemon until you roast them. Parsnips float, so put a plate on top.", "Trim and halve the sprouts. Keep these dry, not in water, so they brown in the pan tomorrow. Put them in a sealed bag or tub in the fridge."]],
     ["11:50", "Boil the roast potatoes", "roasties", null, "Hob", ["The 3kg of large potato chunks", "Salt"], ["Drain, cover with fresh cold salted water and bring to the boil.", "Once boiling, cook for 8 to 10 minutes, until the edges are soft but the middles are firm.", "Drain and steam dry for 5 minutes. Shake the colander to rough up the edges.", "Cool on a tray, then chill."]],
     ["12:25", "Boil the mash potatoes", "mash", null, "Hob", ["The 3kg of smaller potato chunks", "Salt"], ["Drain, cover with fresh cold salted water, bring to the boil and simmer for 15 to 20 minutes, until completely soft."]],
@@ -371,7 +371,7 @@ const XMAS = [
   [-420, "Turkey in. 5 hr 30 min from here, as it's going in cold.", "turkey", null, "Bottom oven", null, ["Cover loosely with a double layer of wide foil, tucked around the edges of the tin.", "Roast breast-side up."]],
   [-270, "Baste the turkey", "turkey", null, "Bottom oven", null, ["Lift the foil, spoon the juices from the tin over the breast and legs, and cover again. Be quick, so the oven stays hot.", "If the tin looks dry, add a mug of water."]],
   [-150, "Bacon on the turkey", "turkey", null, "Bottom oven", I("turkey", 2), ["Take the foil off and baste.", "Lay the bacon over the breast in a criss-cross. Back in, uncovered, for the last hour.", "Check the temperature now and then from here, as big birds can finish early. Put foil back on if the bacon gets too dark."]],
-  [-140, "Plate the starters", "gravadlax", null, null, I("gravadlax", 12, 13, 14, 15), ["Unwrap the salmon. There's no need to rinse it this time.", "Slice thinly at an angle, leaving the skin behind.", "Butter the bread and cut into triangles.", "Share between 12 plates with the watercress and a lemon wedge. Cover and chill."]],
+  [-140, "Plate the starters", "gravadlax", null, null, I("gravadlax", 12, 13, 14, 15, 16), ["Unwrap the salmon. There's no need to rinse it this time.", "Slice thinly at an angle, leaving the skin behind.", "Butter the bread and cut into triangles.", "Put the horseradish sauce in a small bowl. Loosen it with a spoonful of crème fraîche and a squeeze of lemon if you like.", "Share between 12 plates with the watercress and a lemon wedge. Cover and chill."]],
   [-120, "Take the edge off the cold dishes", null, null, null, null, ["Potatoes, carrots and parsnips out of the fridge.", "Leave the stuffing and pigs in blankets in, as they're raw meat."]],
   [-115, "On at 220°C / 200°C fan", null, null, "Top oven"],
   [-105, "On to warm up, with its dishes inside", null, null, "Hostess"],
